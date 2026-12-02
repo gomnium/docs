@@ -1,0 +1,31 @@
+[project]
+copyright = '<strong>Made with care by the Gomnium team</strong> · Docs powered by <a href="https://zensical.org/">Zensical</a>'
+repo_name = "GitHub"
+edit_uri = "edit/main/docs/"
+
+[project.extra]
+generator = false
+
+[project.theme]
+custom_dir = "overrides"
+favicon = "assets/favicon.svg"
+icon.repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Use day theme"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "teal"
+toggle.icon = "lucide/sun"
+toggle.name = "Use night theme"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "teal"
+toggle.icon = "lucide/moon"
+toggle.name = "Use system theme"
