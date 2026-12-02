@@ -117,7 +117,7 @@ def main():
             directory.mkdir(exist_ok=True)
             html = templates.get_template(template).render(root=urlsplit(base_url).path, base_url=base_url,
                 active=slug, canonical=base_url + (slug + "/" if slug else ""), title=title,
-                milestones=roadmap)
+                milestones=roadmap, terminal=json.loads((ROOT / "terminal.json").read_text()))
             (directory / "index.html").write_text(html, encoding="utf-8")
         # Reuse the generated Zensical section indexes across the whole site.
         search = [["Gomnium", "", "Projects and documentation", "Organization"],

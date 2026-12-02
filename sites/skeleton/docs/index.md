@@ -12,7 +12,6 @@ landing:
   intro: A Go backend. A Vue interface. The essentials already connected.
   detail: Authentication, data grids, roles, and settings.
   description: A working foundation for your next application.
-  art_alt: An application blueprint lies flat on an architect’s drafting desk, with a cassette, drawing tools, a gopher holding a pencil, and a small computer at the upper right showing Gomlin’s smiling face.
   topics:
     - title: "Getting started"
       url: "getting-started/"

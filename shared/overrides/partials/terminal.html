@@ -1,0 +1,19 @@
+<div class="terminal-stage">
+  <div class="terminal-art">
+    <button class="terminal-glass" type="button" aria-label="Open workbench terminal" aria-haspopup="dialog">
+      <span class="terminal-feed" aria-hidden="true"></span>
+    </button>
+  </div>
+  <dialog class="terminal-console" aria-label="Gomnium terminal demo">
+    <div class="terminal-controls">
+      <strong>Gomnium / Demo</strong>
+      <button type="button" class="terminal-replay">Replay</button>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+    <pre class="terminal-history" role="log" aria-live="polite" tabindex="0"></pre>
+    <form class="terminal-prompt">
+      <label>$ <input aria-label="Demo command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Type help"></label>
+    </form>
+  </dialog>
+  <script type="application/json">{{ terminal | tojson }}</script>
+</div>

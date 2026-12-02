@@ -16,7 +16,7 @@
       {% if footnote_url %}<a class="hero-footnote" href="{{ footnote_url }}">{{ footnote }}</a>
       {% elif footnote %}<p class="hero-footnote">{{ footnote }}</p>{% endif %}
     </div>
-    {% if project == "skeleton" %}{% include "partials/desk.html" %}{% endif %}
+    {% if terminal_demo %}{% include "partials/terminal.html" %}{% endif %}
   </div>
   {% if version %}<details class="landing-version">
     <summary>Latest version <strong>{{ version.version }}</strong> <code>{{ version.short_sha }}</code></summary>

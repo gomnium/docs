@@ -112,7 +112,7 @@
     }
   });
 
-  // Hero text and the live revision labels on the Skeleton desk.
+  // Rotate the project landing page messages.
   // The first line is rendered by Zensical, including when scripts are disabled.
   function initLanding() {
     const copy = document.querySelector(".landing-copy");
@@ -159,46 +159,76 @@
     motion.addEventListener("change", start);
   }
   initLanding();
-  async function readBuild(feed, project) {
-    const url = new URL(feed, location.href);
-    if (url.origin !== location.origin) throw new Error("Unexpected feed origin");
-    const response = await fetch(url, {
-      credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(10000)
-    });
-    if (!response.ok) throw new Error("Feed unavailable");
-    const data = await response.json();
-    if (data.project !== project || !/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(data.commit)
-        || (data.tag != null && typeof data.tag !== "string")
-        || !Number.isSafeInteger(data.pipeline) || data.pipeline < 1) throw new Error("Invalid build");
-    return data;
-  }
-
-  async function refreshDeskLabel(label) {
-    if (label.dataset.checking) return;
-    label.dataset.checking = "true";
-    const { feed, repository, product } = label.dataset;
-    try {
-      const data = await readBuild(feed, product);
-      const version = label.querySelector(".desk-version");
-      const build = label.querySelector(".desk-build");
-      version.textContent = data.tag || data.commit.slice(0, 8);
-      version.href = repository + "/commit/" + data.commit;
-      build.textContent = "#" + data.pipeline;
-      build.href = "https://github.com/gomnium/Docs/actions/runs/" + data.pipeline;
-      label.title = "Latest published default-branch build";
-    } catch {
-      label.title = "Open GitHub for current build details";
-    } finally {
-      delete label.dataset.checking;
+  function initTerminal() {
+    const art = document.querySelector(".terminal-stage");
+    if (!art) return;
+    const hero = art.closest(".site-hero");
+    const commands = JSON.parse(art.querySelector("script").textContent).commands;
+    const history = art.querySelector(".terminal-history");
+    const prompt = art.querySelector("input");
+    const replay = art.querySelector(".terminal-replay");
+    const dialog = art.querySelector("dialog");
+    const glass = art.querySelector(".terminal-glass");
+    const feed = art.querySelector(".terminal-feed");
+    const launch = document.createElement("button");
+    launch.type = "button";
+    launch.className = "terminal-open";
+    launch.textContent = "Try the terminal";
+    launch.setAttribute("aria-haspopup", "dialog");
+    hero.querySelector(".hero-actions").append(launch);
+    function openTerminal() {
+      dialog.showModal();
+      prompt.focus();
     }
+    glass.addEventListener("click", openTerminal);
+    launch.addEventListener("click", openTerminal);
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let timer;
+    function append(text) {
+      history.textContent = (history.textContent + text).split("\n").slice(-60).join("\n");
+      history.scrollTop = history.scrollHeight;
+      feed.textContent = history.textContent + "▌";
+      feed.scrollTop = feed.scrollHeight;
+    }
+    function stop() {
+      clearTimeout(timer);
+      timer = undefined;
+    }
+    function play() {
+      stop();
+      prompt.value = "";
+      history.textContent = "";
+      const script = commands.map(({command, output}) => ["$ " + command, ...output].join("\n")).join("\n") + "\n";
+      if (motion.matches) { append(script); return; }
+      if (!script) { append(""); return; }
+      let pos = 0;
+      function tick() {
+        append(script[pos++]);
+        timer = pos < script.length ? setTimeout(tick, script[pos - 1] === "\n" ? 280 : 28) : undefined;
+      }
+      tick();
+    }
+    prompt.addEventListener("focus", () => {
+      if (timer !== undefined) { stop(); append("\n"); }
+    });
+    art.querySelector(".terminal-prompt").addEventListener("submit", event => {
+      event.preventDefault();
+      const command = prompt.value.trim();
+      if (!command) return;
+      stop();
+      prompt.value = "";
+      if (command === "clear") { history.textContent = ""; append(""); return; }
+      if (command === "replay") { play(); return; }
+      append("$ " + command + "\n");
+      const entry = commands.find(item => item.command === command);
+      const lines = command === "help"
+        ? [...commands.map(item => item.command), "clear · replay"]
+        : entry ? entry.output : ["Unknown demo command. Type help."];
+      if (lines.length) append(lines.join("\n") + "\n");
+    });
+    replay.addEventListener("click", play);
+    motion.addEventListener("change", () => { if (timer !== undefined && motion.matches) play(); });
+    play();
   }
-
-  function refreshDesk() {
-    if (!document.hidden) document.querySelectorAll("[data-product][data-feed]").forEach(refreshDeskLabel);
-  }
-  window.addEventListener("pageshow", refreshDesk);
-  document.addEventListener("visibilitychange", refreshDesk);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refreshDesk);
-  else refreshDesk();
-  if (document.querySelector("[data-product][data-feed]")) window.setInterval(refreshDesk, 60000);
+  initTerminal();
 })();

@@ -61,8 +61,6 @@ generator = false
 [project.extra.landing]
 header_name = "Skeleton"
 guide = "getting-started/"
-art_light = "assets/images/starter-desk-day.jpg"
-art_dark = "assets/images/starter-desk-night.jpg"
 
 [project.markdown_extensions.admonition]
 [project.markdown_extensions.attr_list]
@@ -70,27 +68,3 @@ art_dark = "assets/images/starter-desk-night.jpg"
 [project.markdown_extensions.pymdownx.superfences]
 [project.markdown_extensions.toc]
 permalink = true
-
-[[project.extra.products]]
-id = "gomnium"
-name = "Gomnium"
-icon = "cassette-tape"
-guide = "../gomnium/"
-repo = "https://github.com/gomnium/gomnium"
-feed = "../gomnium/version.json"
-
-[[project.extra.products]]
-id = "gomlin"
-name = "Gomlin"
-icon = "square-terminal"
-guide = "../gomlin/"
-repo = "https://github.com/gomnium/gomlin"
-feed = "../gomlin/version.json"
-
-[[project.extra.products]]
-id = "skeleton"
-name = "Skeleton"
-icon = "panels-top-left"
-guide = "getting-started/"
-repo = "https://github.com/gomnium/skeleton"
-feed = "./version.json"

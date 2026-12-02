@@ -12,7 +12,7 @@
   <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="A modular Go framework, a starter app and agent workflows for building software.">
   <meta property="og:url" content="{{ canonical }}">
-  <meta property="og:image" content="{{ base_url }}portal/{{ "cables-day.jpg" if active else "workbench.jpg" }}">
+  <meta property="og:image" content="{{ base_url }}portal/{{ "cables-day.jpg" if active else "workbench-day.jpg" }}">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="{{ 1254 if active else 1536 }}">
   <meta property="og:image:height" content="{{ 627 if active else 1024 }}">
@@ -57,6 +57,7 @@
   }
 ] %}
     {% endif %}
+    {% set terminal_demo = not active %}
     {% include "partials/hero.html" %}
     {% include "partials/topics.html" %}
     {% if not active and milestones %}{% include "partials/roadmap.html" %}{% endif %}
