@@ -404,6 +404,25 @@ body[data-md-color-scheme="default"] .terminal-glass { background:transparent; }
 .terminal-controls button,.terminal-prompt input { background:transparent; color:inherit; border:0; font:inherit; }
 .terminal-controls button { cursor:pointer; padding:6px 0; text-decoration:underline; }
 .terminal-history { height:min(34vh,260px); overflow:auto; margin:1em 0; font:inherit; white-space:pre-wrap; overflow-wrap:anywhere; }
+.terminal-help { max-height:56svh; overflow:auto; margin:.75em 0; }
+.terminal-help section + section { margin-top:1em; }
+.terminal-help h3 {
+  display:flex; align-items:center; gap:.75em; margin:0 0 .35em;
+  color:#e4c78e; font:600 .76em/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.09em;
+}
+.terminal-help h3::after { content:""; flex:1; height:1px; background:#345560; }
+.terminal-command {
+  display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:1em; width:100%;
+  padding:.42em .4em; border:0; border-radius:3px; background:transparent;
+  color:#a0e7dc; font:inherit; text-align:left; cursor:pointer;
+}
+.terminal-command code { font:600 .9em/1.4 ui-monospace,monospace; overflow-wrap:anywhere; }
+.terminal-command span { color:#b6c8c9; font:400 .86em/1.5 system-ui,sans-serif; }
+.terminal-command:is(:hover,:focus-visible) { background:#173f49; }
+.terminal-command:focus-visible { outline:2px solid #a0e7dc; outline-offset:-2px; }
+@media (max-width:480px) {
+  .terminal-command { grid-template-columns:1fr; gap:0; min-height:44px; }
+}
 .terminal-prompt label { display:flex; align-items:center; gap:.4em; }
 .terminal-prompt input { flex:1; width:0; padding:3px; border-bottom:1px solid #557c89; }
 .terminal-prompt input::placeholder { color:#95bbc7; opacity:1; }

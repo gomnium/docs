@@ -2,15 +2,18 @@
   "commands": [
     {
       "command": "git clone https://github.com/gomnium/skeleton.git",
+      "description": "Clone the starter project",
       "output": ["Cloning into 'skeleton'…"]
     },
-    { "command": "cd skeleton", "output": [] },
+    { "command": "cd skeleton", "description": "Enter the project folder", "output": [] },
     {
       "command": "docker compose up --build -d --wait app",
+      "description": "Build and start the app",
       "output": ["✔ app   Healthy", "Open http://127.0.0.1:8080"]
     },
     {
       "command": "gomlin",
+      "description": "View the agent queue",
       "output": ["GOMLIN   /   Queue", "Plan       Add a settings screen", "Review     Verify the cache provider"]
     }
   ]

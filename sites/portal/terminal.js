@@ -4,6 +4,7 @@ const art = document.querySelector(".terminal-stage");
 const hero = art.closest(".site-hero");
 const commands = JSON.parse(art.querySelector("script").textContent).commands;
 const history = art.querySelector(".terminal-history");
+const help = art.querySelector(".terminal-help");
 const prompt = art.querySelector("input");
 const replay = art.querySelector(".terminal-replay");
 const dialog = art.querySelector("dialog");
@@ -15,8 +16,9 @@ const mode = art.querySelector(".terminal-mode");
 const game = createTetris(panel, exitGame);
 
 function showGame(active) {
+  help.hidden = true;
   form.hidden = history.hidden = replay.hidden = active;
-  mode.textContent = active ? "Tetris" : "Demo";
+  mode.textContent = active ? "Tetris" : "Terminal";
 }
 
 function exitGame() {
@@ -59,6 +61,7 @@ function clearScreen() {
 }
 function play() {
   stop();
+  showGame(false);
   prompt.value = "";
   history.textContent = "";
   const script = commands.map(({command, output}) => ["$ " + command, ...output].join("\n")).join("\n") + "\n";
@@ -74,15 +77,35 @@ function play() {
 prompt.addEventListener("focus", () => {
   if (timer !== undefined) { stop(); append("\n"); }
 });
+help.addEventListener("click", event => {
+  const button = event.target.closest(".terminal-command");
+  if (!button) return;
+  prompt.value = button.value;
+  form.requestSubmit();
+});
 form.addEventListener("submit", event => {
   event.preventDefault();
   const command = prompt.value.trim();
   if (!command) return;
   stop();
+  if (!help.hidden) {
+    showGame(false);
+    prompt.focus();
+  }
   prompt.value = "";
   if (command === "clear") { clearScreen(); return; }
   if (command === "replay") { play(); return; }
   append("$ " + command + "\n");
+  if (command === "help") {
+    const names = Array.from(help.querySelectorAll(".terminal-command"), button => button.value);
+    append(names.join("\n") + "\n");
+    history.hidden = true;
+    help.hidden = false;
+    help.scrollTop = 0;
+    mode.textContent = "Commands";
+    prompt.focus();
+    return;
+  }
   if (command === "git blame") {
     append("Checking who wired the orange cable…\n");
     blameTimer = setTimeout(() => {
@@ -97,9 +120,7 @@ form.addEventListener("submit", event => {
     return;
   }
   const entry = commands.find(item => item.command === command);
-  const lines = command === "help"
-    ? [...commands.map(item => item.command), "git blame · tetris · clear · replay"]
-    : entry ? entry.output : ["Unknown demo command. Type help."];
+  const lines = entry ? entry.output : ["Unknown command. Type help to see available commands."];
   if (lines.length) append(lines.join("\n") + "\n");
 });
 replay.addEventListener("click", play);
