@@ -34,28 +34,7 @@
       {% set description = "Build Go applications and guide coding agents from issue to review." %}
       {% set guide_label = "Explore the projects" %}
       {% set guide_url = "#projects" %}
-      {% set topics = [
-  {
-    "url": "gomnium/",
-    "title": "Framework",
-    "description": "Build a Go service with modules for routing, storage, and scheduling."
-  },
-  {
-    "url": "skeleton/",
-    "title": "Skeleton",
-    "description": "Run a working Go and Vue app locally, then make it yours."
-  },
-  {
-    "url": "gomlin/",
-    "title": "Gomlin",
-    "description": "Plan, implement, and review issues with the coding agents you choose."
-  },
-  {
-    "url": "plugins/",
-    "title": "Plugins",
-    "description": "Use Monitor to inspect database connections, cache activity, and jobs."
-  }
-] %}
+      {% from "partials/projects.html" import projects as topics %}
     {% endif %}
     {% set terminal_demo = not active %}
     {% include "partials/hero.html" %}
