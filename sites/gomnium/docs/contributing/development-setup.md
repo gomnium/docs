@@ -5,7 +5,7 @@ source_edit: https://github.com/gomnium/Docs/edit/main/sites/gomnium/docs/contri
 
 # Development setup
 
-Use this guide to change Gomnium code, run tests, or develop a plugin. To try the application, install Git and a container engine and follow [Run Skeleton with Docker](https://gomnium.github.io/Docs/skeleton/getting-started/). The Compose build supplies Go, Node.js and PostgreSQL for that path.
+Use this guide to change Gomnium code, run tests, or develop a plugin. To try the application, install Git and a container engine and follow [Run Skeleton with Docker](../../skeleton/getting-started/). The Compose build supplies Go, Node.js and PostgreSQL for that path.
 
 ## Install the development tools
 
@@ -152,7 +152,7 @@ codex login
 codex login status
 ```
 
-Use a user-owned npm installation so the server user can find both commands on its PATH. Configure the profile with `"provider": "openai"` and `"command": ["codex-acp"]`. Adapt the server example's paths, GitHub forge account, skills and token files to your installation. Validate your configuration with `./dist/gomlin-server --check-config --config /path/to/server.json`. Live Codex usage requires an eligible account or API billing; it is optional for contributing. [Codex CLI](https://developers.openai.com/codex/cli/) · [Codex ACP adapter](https://github.com/zed-industries/codex-acp) · [Gomlin configuration](https://gomnium.github.io/Docs/gomlin/reference/configuration/)
+Use a user-owned npm installation so the server user can find both commands on its PATH. Configure the profile with `"provider": "openai"` and `"command": ["codex-acp"]`. Adapt the server example's paths, GitHub forge account, skills and token files to your installation. Validate your configuration with `./dist/gomlin-server --check-config --config /path/to/server.json`. Live Codex usage requires an eligible account or API billing; it is optional for contributing. [Codex CLI](https://developers.openai.com/codex/cli/) · [Codex ACP adapter](https://github.com/zed-industries/codex-acp) · [Gomlin configuration](../../gomlin/reference/configuration/)
 
 ## Preview documentation changes
 

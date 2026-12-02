@@ -1,10 +1,6 @@
 [project]
-copyright = '<strong>Made with care by the Gomnium team</strong> · Docs powered by <a href="https://zensical.org/">Zensical</a>'
 site_name = "Gomnium"
 site_description = "A modular Go framework with clear conventions and Markdown guidance, so AI agents can understand your project and build alongside you."
-repo_url = "https://github.com/gomnium/gomnium"
-repo_name = "GitHub"
-edit_uri = "edit/main/docs/"
 
 nav = [
   { "Home" = "index.md" },
@@ -16,41 +12,19 @@ nav = [
   { "Working with agents" = "agents.md" },
 ]
 
-[project.extra]
-generator = false
-
 [project.theme]
-custom_dir = "overrides"
 font = false
-favicon = "assets/favicon.svg"
-icon.repo = "fontawesome/brands/github"
 features = ["content.code.copy", "navigation.top", "search.highlight"]
 
-[[project.theme.palette]]
-media = "(prefers-color-scheme)"
-toggle.icon = "lucide/sun-moon"
-toggle.name = "Use day theme"
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: light)"
-scheme = "default"
-primary = "teal"
-toggle.icon = "lucide/sun"
-toggle.name = "Use night theme"
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: dark)"
-scheme = "slate"
-primary = "teal"
-toggle.icon = "lucide/moon"
-toggle.name = "Use system theme"
-
 [project.extra.landing]
-header_overlay = true
 eyebrow = "The AI-ready Go framework"
 headline = ["Skip the rewind.", "Enjoy the build."]
 guide = "getting-started/"
 guide_label = "Get started"
+secondary_url = "modules/"
+secondary_label = "Read the docs"
+footnote = "Open source · MIT license"
+footnote_url = "https://github.com/gomnium/gomnium/blob/main/LICENSE"
 messages = [
   "Read the module README.",
   "Run the Go examples.",

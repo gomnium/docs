@@ -1,10 +1,6 @@
 [project]
-copyright = '<strong>Made with care by the Gomnium team</strong> · Docs powered by <a href="https://zensical.org/">Zensical</a>'
 site_name = "Gomnium Skeleton"
 site_description = "Start with an app. Make it yours. A Go backend, a Vue interface, and the essentials already connected."
-repo_url = "https://github.com/gomnium/skeleton"
-repo_name = "GitHub"
-edit_uri = "edit/main/docs/"
 docs_dir = "docs"
 site_dir = "site"
 use_directory_urls = true
@@ -17,10 +13,8 @@ nav = [
 
 [project.theme]
 variant = "modern"
-custom_dir = "overrides"
 language = "en"
 font = false
-favicon = "assets/favicon.svg"
 features = [
   "content.action.edit",
   "content.code.copy",
@@ -31,36 +25,22 @@ features = [
 ]
 
 [project.theme.icon]
-repo = "fontawesome/brands/github"
 edit = "material/pencil-outline"
 
-[[project.theme.palette]]
-media = "(prefers-color-scheme)"
-toggle.icon = "lucide/sun-moon"
-toggle.name = "Use day theme"
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: light)"
-scheme = "default"
-primary = "custom"
-accent = "custom"
-toggle.icon = "lucide/sun"
-toggle.name = "Use night theme"
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: dark)"
-scheme = "slate"
-primary = "custom"
-accent = "custom"
-toggle.icon = "lucide/moon"
-toggle.name = "Use system theme"
-
-[project.extra]
-generator = false
-
 [project.extra.landing]
-header_name = "Skeleton"
+eyebrow = "THE GOMNIUM STARTER APPLICATION"
+headline = ["What’s your", "next app?"]
+emphasize_last_line = true
+intro = "A Go backend. A Vue interface. The essentials already connected."
+detail = "Authentication, data grids, roles, and settings. A working foundation for your next application."
 guide = "getting-started/"
+footnote = "Go + Vue · Built with Gomnium"
+show_version = false
+topics = [
+  { title = "Getting started", url = "getting-started/", description = "Open the project, follow its setup guide, and find your way around the starter." },
+  { title = "How it fits together", url = "architecture/", description = "See where the Go backend, Vue interface, and your application meet." },
+  { title = "Make it better", url = "development/documentation/", description = "Improve a guide, suggest a correction, or preview the documentation locally." },
+]
 
 [project.markdown_extensions.admonition]
 [project.markdown_extensions.attr_list]
@@ -68,3 +48,7 @@ guide = "getting-started/"
 [project.markdown_extensions.pymdownx.superfences]
 [project.markdown_extensions.toc]
 permalink = true
+
+[palette_colors]
+primary = "custom"
+accent = "custom"
