@@ -5,7 +5,7 @@
   </div>
   <dialog id="workbench-console" class="terminal-console" aria-label="Gomnium terminal">
     <div class="terminal-controls">
-      <strong>Gomnium / <span class="terminal-mode">Terminal</span></strong>
+      <strong class="terminal-mode">Gomnium / Terminal</strong>
       <button type="button" class="terminal-replay">Replay</button>
       <form method="dialog"><button>Close</button></form>
     </div>
@@ -27,19 +27,21 @@
         {"command":"clear", "description":"Clear the screen"}
       ]) }}
       {{ command_group("Project commands", terminal.commands) }}
-      {{ command_group("Extras", [
-        {"command":"tetris", "description":"Play a round"},
-        {"command":"git blame", "description":"Investigate the wiring"}
-      ]) }}
     </div>
     <form class="terminal-prompt">
       <label>$ <input aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Type help"></label>
     </form>
-    <section class="terminal-game" hidden aria-label="Tetris">
-      <canvas width="240" height="480" tabindex="0" aria-label="Tetris board" aria-describedby="tetris-keys"></canvas>
+    <section class="terminal-game" hidden aria-label="Gomnium Blocks">
+      <div class="blocks-board">
+        <canvas width="240" height="480" tabindex="0" aria-label="Gomnium Blocks board" aria-describedby="blocks-keys"></canvas>
+        <div class="blocks-game-over" role="status" hidden>
+          <strong>Game over</strong>
+          <span>Hope your prompts land better.</span>
+        </div>
+      </div>
       <div class="game-tools">
         <output></output>
-        <p id="tetris-keys">← → move · ↑ rotate · ↓ lower<br>Space drops · P pauses · Esc exits</p>
+        <p id="blocks-keys">← → move · ↑ rotate · ↓ lower<br>Space drops · P pauses · Esc exits</p>
         <div class="game-buttons">
           <button type="button" data-action="left" aria-label="Move left">←</button>
           <button type="button" data-action="rotate" aria-label="Rotate clockwise">↻</button>
