@@ -11,6 +11,7 @@
       </div>{% endif %}
       <div class="hero-actions">
         <a class="landing-guide" href="{{ guide_url }}">{{ guide_label }} <span aria-hidden="true">→</span></a>
+        {% if terminal_demo %}<button type="button" class="terminal-open" commandfor="workbench-console" command="show-modal" aria-haspopup="dialog">Try the terminal</button>{% endif %}
         {% if secondary_url %}<a class="landing-repo" href="{{ secondary_url }}">{{ secondary_label }}</a>{% endif %}
       </div>
       {% if footnote_url %}<a class="hero-footnote" href="{{ footnote_url }}">{{ footnote }}</a>
