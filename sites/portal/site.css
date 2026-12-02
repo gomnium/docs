@@ -199,8 +199,7 @@ header.site-header[data-landing] {
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
-/* These two illustrations have dark skies in both themes. */
-header.site-header[data-landing="gomlin"] {
+[data-md-color-scheme="slate"] header.site-header[data-landing="gomlin"] {
   --hero-ink: var(--site-cream);
   --hero-tint: #082c35;
 }
@@ -267,12 +266,10 @@ body:has(.site-hero) .md-main__inner { display:block; width:100%; max-width:none
 }
 .site-hero[data-project="skeleton"] { --hero-image:url(../skeleton/assets/images/panels-day.jpg); }
 [data-md-color-scheme="slate"] .site-hero[data-project="skeleton"] { --hero-image:url(../skeleton/assets/images/panels-night.jpg); }
-.site-hero[data-project="gomlin"] { --hero-image:url(../gomlin/assets/landing/horizon-night.jpg); }
-.site-hero[data-project="gomlin"] {
-  --hero-surface:#03353c; --hero-ink:var(--site-cream); --hero-accent:#ffe4ab; --hero-on-accent:#143b3c;
-}
+.site-hero[data-project="gomlin"] { --hero-image:url(../gomlin/assets/landing/horizon-day.jpg); }
 [data-md-color-scheme="slate"] .site-hero[data-project="gomlin"] {
-  --hero-accent:var(--site-accent); --hero-on-accent:var(--site-on-accent);
+  --hero-image:url(../gomlin/assets/landing/horizon-night.jpg);
+  --hero-surface:#03353c; --hero-ink:var(--site-cream);
 }
 .site-hero[data-project="gomnium"] { --hero-image:url(../gomnium/assets/landing/day.jpg); }
 .site-hero[data-project="plugins"] { --hero-image:url(cables-day.jpg); }
