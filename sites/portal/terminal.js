@@ -7,7 +7,7 @@ const history = art.querySelector(".terminal-history");
 const prompt = art.querySelector("input");
 const replay = art.querySelector(".terminal-replay");
 const dialog = art.querySelector("dialog");
-const glass = art.querySelector(".terminal-glass");
+const machine = art.querySelector(".terminal-machine");
 const feed = art.querySelector(".terminal-feed");
 const panel = art.querySelector(".terminal-game");
 const form = art.querySelector(".terminal-prompt");
@@ -32,20 +32,16 @@ dialog.addEventListener("cancel", event => {
   }
 });
 dialog.addEventListener("close", exitGame);
-const launch = document.createElement("button");
-launch.type = "button";
-launch.className = "terminal-open";
-launch.textContent = "Try the terminal";
-launch.setAttribute("aria-haspopup", "dialog");
-hero.querySelector(".hero-actions").append(launch);
-function openTerminal() {
-  dialog.showModal();
+function openTerminal(event) {
+  event.preventDefault();
+  if (!dialog.open) dialog.showModal();
   prompt.focus();
 }
-glass.addEventListener("click", openTerminal);
-launch.addEventListener("click", openTerminal);
+machine.addEventListener("click", openTerminal);
+hero.querySelector(".terminal-open").addEventListener("click", openTerminal);
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let timer;
+let blameTimer;
 function append(text) {
   history.textContent = (history.textContent + text).split("\n").slice(-60).join("\n");
   history.scrollTop = history.scrollHeight;
@@ -54,7 +50,12 @@ function append(text) {
 }
 function stop() {
   clearTimeout(timer);
+  clearTimeout(blameTimer);
   timer = undefined;
+}
+function clearScreen() {
+  history.textContent = "";
+  append("");
 }
 function play() {
   stop();
@@ -79,9 +80,14 @@ form.addEventListener("submit", event => {
   if (!command) return;
   stop();
   prompt.value = "";
-  if (command === "clear") { history.textContent = ""; append(""); return; }
+  if (command === "clear") { clearScreen(); return; }
   if (command === "replay") { play(); return; }
   append("$ " + command + "\n");
+  if (command === "git blame") {
+    append("Last touched by: git blame\n");
+    blameTimer = setTimeout(clearScreen, 2400);
+    return;
+  }
   if (command === "tetris") {
     showGame(true);
     game.start();
@@ -89,7 +95,7 @@ form.addEventListener("submit", event => {
   }
   const entry = commands.find(item => item.command === command);
   const lines = command === "help"
-    ? [...commands.map(item => item.command), "tetris · clear · replay"]
+    ? [...commands.map(item => item.command), "git blame · tetris · clear · replay"]
     : entry ? entry.output : ["Unknown demo command. Type help."];
   if (lines.length) append(lines.join("\n") + "\n");
 });

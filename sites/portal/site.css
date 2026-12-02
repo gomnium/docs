@@ -360,8 +360,9 @@ body[data-md-color-scheme="default"] .site-hero[data-project="organization"] {
 }
 .site-hero[data-project="organization"]::before { display:none; }
 .site-hero[data-project="organization"] .hero-layout { pointer-events:none; }
-.site-hero[data-project="organization"] :is(.hero-copy,.terminal-stage) { pointer-events:auto; }
-.terminal-stage { position:absolute; inset:0; z-index:-1; overflow:hidden; container-type:size; }
+.site-hero[data-project="organization"] .hero-copy { position:relative; z-index:1; pointer-events:auto; }
+.terminal-stage { position:absolute; inset:0; z-index:0; overflow:hidden; container-type:size; pointer-events:none; }
+.terminal-console { pointer-events:auto; }
 .terminal-art {
   position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
   width:max(100cqw,150cqh); aspect-ratio:3/2; container-type:inline-size;
@@ -373,15 +374,20 @@ body[data-md-color-scheme="default"] .site-hero[data-project="organization"] {
   content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(90deg,var(--hero-surface),transparent 54%);
 }
+.terminal-machine {
+  position:absolute; left:50%; top:37%; width:39%; height:42%;
+  clip-path:polygon(25% 7%,32% 1%,62% 0,87% 14%,96% 25%,99% 71%,72% 91%,61% 99%,5% 93%,0 81%,1% 72%,17% 56%);
+  border:0; padding:0; background:transparent; pointer-events:auto; touch-action:manipulation; cursor:zoom-in;
+}
 .terminal-glass {
   position:absolute; left:60.5%; top:41.5%; width:14.5%; height:18%;
   transform:skewX(-8deg) rotate(1deg); padding:1% .85%;
-  border:0; border-radius:17% 12% 13% 11%; overflow:hidden; cursor:zoom-in;
+  border:0; border-radius:17% 12% 13% 11%; overflow:hidden; pointer-events:none; user-select:none;
   background:radial-gradient(ellipse at 38% 36%,#103540,#031b24 85%);
   color:#a0e7ff; text-align:left; font:500 .84cqw/1.2 ui-monospace,monospace;
 }
 body[data-md-color-scheme="default"] .terminal-glass { background:transparent; }
-.terminal-glass:focus-visible { outline:3px solid #a0e7ff; }
+.terminal-machine:focus-visible + .terminal-glass { outline:3px solid #a0e7ff; }
 .terminal-feed { display:block; height:100%; overflow:hidden; white-space:pre-wrap; overflow-wrap:anywhere; }
 .hero-actions .terminal-open {
   min-height:44px; padding:9px 18px; border:1px solid var(--hero-accent); border-radius:5px;

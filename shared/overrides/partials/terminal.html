@@ -1,10 +1,9 @@
 <div class="terminal-stage">
   <div class="terminal-art">
-    <button class="terminal-glass" type="button" aria-label="Open workbench terminal" aria-haspopup="dialog">
-      <span class="terminal-feed" aria-hidden="true"></span>
-    </button>
+    <button class="terminal-machine" type="button" commandfor="workbench-console" command="show-modal" aria-label="Open workbench terminal" aria-haspopup="dialog"></button>
+    <div class="terminal-glass" aria-hidden="true"><span class="terminal-feed"></span></div>
   </div>
-  <dialog class="terminal-console" aria-label="Gomnium terminal demo">
+  <dialog id="workbench-console" class="terminal-console" aria-label="Gomnium terminal demo">
     <div class="terminal-controls">
       <strong>Gomnium / <span class="terminal-mode">Demo</span></strong>
       <button type="button" class="terminal-replay">Replay</button>
