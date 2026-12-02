@@ -1,5 +1,6 @@
 """Assemble the public project guides and render one GitHub Pages artifact."""
 import argparse
+from html import escape
 import json
 import os
 from pathlib import Path
@@ -92,7 +93,7 @@ def build_project(name, sources, stage, base_url):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sources", type=Path, help="directory with the five checked-out GitHub projects")
-    parser.add_argument("--base-url", default="https://gomnium.github.io/Docs/")
+    parser.add_argument("--base-url", default="https://www.gomnium.dev/")
     args = parser.parse_args()
     base_url = args.base_url.rstrip("/") + "/"
     with tempfile.TemporaryDirectory() as work:
@@ -108,8 +109,8 @@ def main():
         for project in ("Gomnium", "Gomlin", "Skeleton"):
             site = build_project(project, sources, temp / project, base_url)
             shutil.copytree(site, output / project.lower())
-        (output / "index.html").write_text('<!doctype html><meta charset="utf-8"><title>Gomnium documentation</title>'
-            '<meta http-equiv="refresh" content="0;url=gomnium/"><a href="gomnium/">Gomnium documentation</a>\n')
+        homepage = (ROOT / "sites/index.html").read_text(encoding="utf-8")
+        (output / "index.html").write_text(homepage.replace("{{ base_url }}", escape(base_url)), encoding="utf-8")
         shutil.copyfile(output / "gomnium/404.html", output / "404.html")
         shutil.rmtree(ROOT / "site", ignore_errors=True)
         shutil.copytree(output, ROOT / "site")
