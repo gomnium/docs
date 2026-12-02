@@ -1,19 +1,59 @@
 <div class="terminal-stage">
   <div class="terminal-art">
-    <button class="terminal-glass" type="button" aria-label="Open workbench terminal" aria-haspopup="dialog">
-      <span class="terminal-feed" aria-hidden="true"></span>
-    </button>
+    <button class="terminal-machine" type="button" commandfor="workbench-console" command="show-modal" aria-label="Open workbench terminal" aria-haspopup="dialog"></button>
+    <div class="terminal-glass" aria-hidden="true"><span class="terminal-feed"></span></div>
   </div>
-  <dialog class="terminal-console" aria-label="Gomnium terminal demo">
+  <dialog id="workbench-console" class="terminal-console" aria-label="Gomnium terminal">
     <div class="terminal-controls">
-      <strong>Gomnium / Demo</strong>
+      <strong>Gomnium / <span class="terminal-mode">Terminal</span></strong>
       <button type="button" class="terminal-replay">Replay</button>
       <form method="dialog"><button>Close</button></form>
     </div>
     <pre class="terminal-history" role="log" aria-live="polite" tabindex="0"></pre>
+    {% macro command_group(title, entries) %}
+      <section>
+        <h3>{{ title }}</h3>
+        {% for item in entries %}
+          <button type="button" value="{{ item.command }}" class="terminal-command">
+            <code>{{ item.command }}</code><span>{{ item.description }}</span>
+          </button>
+        {% endfor %}
+      </section>
+    {% endmacro %}
+    <div class="terminal-help" hidden>
+      {{ command_group("Terminal", [
+        {"command":"help", "description":"Show this guide"},
+        {"command":"replay", "description":"Replay the walkthrough"},
+        {"command":"clear", "description":"Clear the screen"}
+      ]) }}
+      {{ command_group("Project commands", terminal.commands) }}
+      {{ command_group("Extras", [
+        {"command":"tetris", "description":"Play a round"},
+        {"command":"git blame", "description":"Investigate the wiring"}
+      ]) }}
+    </div>
     <form class="terminal-prompt">
-      <label>$ <input aria-label="Demo command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Type help"></label>
+      <label>$ <input aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Type help"></label>
     </form>
+    <section class="terminal-game" hidden aria-label="Tetris">
+      <canvas width="240" height="480" tabindex="0" aria-label="Tetris board" aria-describedby="tetris-keys"></canvas>
+      <div class="game-tools">
+        <output></output>
+        <p id="tetris-keys">← → move · ↑ rotate · ↓ lower<br>Space drops · P pauses · Esc exits</p>
+        <div class="game-buttons">
+          <button type="button" data-action="left" aria-label="Move left">←</button>
+          <button type="button" data-action="rotate" aria-label="Rotate clockwise">↻</button>
+          <button type="button" data-action="right" aria-label="Move right">→</button>
+          <button type="button" data-action="down" aria-label="Move down">↓</button>
+          <button type="button" data-action="drop">Drop</button>
+        </div>
+        <div class="game-buttons">
+          <button type="button" data-action="pause">Pause</button>
+          <button type="button" data-action="exit">Exit game</button>
+        </div>
+      </div>
+    </section>
   </dialog>
   <script type="application/json">{{ terminal | tojson }}</script>
 </div>
+<script type="module" src="{{ root }}portal/terminal.js"></script>
