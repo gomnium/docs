@@ -84,8 +84,11 @@ form.addEventListener("submit", event => {
   if (command === "replay") { play(); return; }
   append("$ " + command + "\n");
   if (command === "git blame") {
-    append("Last touched by: git blame\n");
-    blameTimer = setTimeout(clearScreen, 2400);
+    append("Checking who wired the orange cable…\n");
+    blameTimer = setTimeout(() => {
+      append("Let’s talk about something else.\n");
+      blameTimer = setTimeout(clearScreen, 2400);
+    }, 1000);
     return;
   }
   if (command === "tetris") {
