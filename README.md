@@ -1,6 +1,6 @@
 # Gomnium documentation
 
-[Open the documentation](https://gomnium.github.io/Docs/) · [Contributor development setup](sites/gomnium/docs/contributing/development-setup.md)
+[Open the documentation](https://www.gomnium.dev/) · [Contributor development setup](sites/gomnium/docs/contributing/development-setup.md)
 
 The guides and module READMEs live with their projects. This repository owns the Zensical configuration, templates, landing-page artwork, build, and GitHub Pages deployment.
 
@@ -26,12 +26,14 @@ The organization homepage lists project documentation followed by the milestones
 
 | Change | Source |
 | --- | --- |
+| Shared Zensical settings and favicon | `shared/zensical.toml` and `shared/assets/` |
+| Project navigation, theme overrides and landing copy | `sites/<project>/zensical.toml` |
+| Project links in the header and on the homepage | `shared/overrides/partials/projects.html` |
 | Navigation and controls | `shared/overrides/partials/site-header.html` |
 | Landing hero and documentation links | `shared/overrides/partials/hero.html` and `topics.html` |
 | Palettes, typography, artwork placement and responsive layouts | `sites/portal/site.css` |
 | Theme switching, navigation, search and interactive artwork | `sites/portal/site.js` |
 | Organization and Plugins copy | `sites/index.html` |
-| Framework, Skeleton and Gomlin copy | Project settings and landing front matter in `sites/<project>/` |
 | Organization milestones | `roadmap.json` |
 
 Select the illustrated computer on the organization homepage to open the terminal. Edit `terminal.json` to change the demo commands and sample responses. Both playback and typed commands use those entries. The demo runs in the browser and supports `help`, `clear`, and `replay`.

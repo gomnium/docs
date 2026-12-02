@@ -14,6 +14,7 @@
     {
       "date": "2027-03-15",
       "title": "GitHub support",
+      "done": true,
       "description": "Take a GitHub issue through planning, pull request checks, and review using the same workflow as GitLab."
     },
     {
