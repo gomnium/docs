@@ -2,7 +2,7 @@
 
 [Open the documentation](https://gomnium.github.io/Docs/) · [Contributor development setup](sites/gomnium/docs/contributing/development-setup.md)
 
-The guides and module READMEs live with their projects. This repository owns the Zensical configuration, templates, landing-page artwork, build, and GitHub Pages deployment. Skeleton's login artwork is shared with its landing page and is imported from Skeleton's `frontend/assets/desk/`.
+The guides and module READMEs live with their projects. This repository owns the Zensical configuration, templates, landing-page artwork, build, and GitHub Pages deployment.
 
 ## Build locally
 
@@ -20,7 +20,7 @@ Open http://localhost:8000/. The build fetches the public default branches of Go
 
 The Documentation workflow deploys on changes to this repository, refreshes project content hourly and accepts manual runs. Pull requests build and validate the site.
 
-The organization homepage lists project documentation followed by the milestones in [roadmap.json](roadmap.json). Add a title, description and either a label such as `Proposed` or an ISO date such as `2027-01-15`. Dated milestones appear first, in chronological order. Set `done` to true to hide it.
+The organization homepage lists project documentation followed by the milestones in [roadmap.json](roadmap.json). Add a title, description and either a label such as `Proposed` or an ISO date such as `2027-01-15`. The first three dated milestones form the timeline. Later dates follow in chronological order, then proposals appear under their shared label. Set `done` to true to hide it.
 
 ## Site layout
 

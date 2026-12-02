@@ -68,8 +68,6 @@ def build_project(name, sources, stage, base_url):
     shutil.copytree(source / "docs", docs)
     shutil.copytree(ROOT / "sites" / slug, stage, dirs_exist_ok=True)
     shutil.copytree(ROOT / "shared/overrides", stage / "overrides", dirs_exist_ok=True)
-    if name == "Skeleton":
-        shutil.copytree(source / "frontend/assets/desk", docs / "assets/images", dirs_exist_ok=True)
     if name == "Gomnium":
         framework_references(sources, docs)
     sha = git(source, "rev-parse", "HEAD")

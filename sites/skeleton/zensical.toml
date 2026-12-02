@@ -61,8 +61,8 @@ generator = false
 [project.extra.landing]
 header_name = "Skeleton"
 guide = "getting-started/"
-art_light = "assets/images/architects-desk-light.png"
-art_dark = "assets/images/architects-desk-dark.png"
+art_light = "assets/images/starter-desk-day.jpg"
+art_dark = "assets/images/starter-desk-night.jpg"
 
 [project.markdown_extensions.admonition]
 [project.markdown_extensions.attr_list]

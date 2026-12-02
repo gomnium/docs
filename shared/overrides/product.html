@@ -15,6 +15,7 @@
   {% set secondary_label = "GitHub" %}
   {% if project == "skeleton" %}
     {% set headline = [landing.title_first, landing.title_second] %}
+    {% set emphasis = landing.title_second %}
     {% set detail = landing.detail ~ " " ~ landing.description %}
     {% set footnote = "Go + Vue · Built with Gomnium" %}
   {% else %}

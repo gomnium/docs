@@ -2,7 +2,7 @@
   <div class="hero-layout">
     <div class="hero-copy">
       {% if eyebrow %}<p class="hero-eyebrow">{{ eyebrow }}</p>{% endif %}
-      <h1 id="hero-title">{% for line in headline %}<span>{{ line }}</span>{% endfor %}</h1>
+      <h1 id="hero-title">{% for line in headline %}<span{% if line == emphasis %} class="hero-emphasis"{% endif %}>{{ line }}</span>{% endfor %}</h1>
       <p class="landing-description">{{ description }}</p>
       {% if detail %}<p class="hero-detail">{{ detail }}</p>{% endif %}
       {% if messages %}<div class="landing-copy">

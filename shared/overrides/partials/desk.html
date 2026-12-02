@@ -1,14 +1,13 @@
 <figure class="skeleton-hero__art">
     <div class="skeleton-artwork">
       <div class="desk-scene">
-      <img class="skeleton-art--light" src="{{ artwork.art_light | url }}" width="1536" height="1024" fetchpriority="high" alt="{{ landing.art_alt }}">
-      <img class="skeleton-art--dark" src="{{ artwork.art_dark | url }}" width="1536" height="1024" fetchpriority="high" alt="{{ landing.art_alt }}">
-      <span class="desk-crt" aria-hidden="true"></span>
+      <img class="skeleton-art--light" src="{{ artwork.art_light | url }}" width="1086" height="724" fetchpriority="high" alt="{{ landing.art_alt }}">
+      <img class="skeleton-art--dark" src="{{ artwork.art_dark | url }}" width="1086" height="724" fetchpriority="high" alt="{{ landing.art_alt }}">
       </div>
       <svg class="desk-lines" viewBox="0 0 1000 700" aria-hidden="true">
         <path d="M260 63 H415 V267"/><circle cx="415" cy="267" r="3"/>
-        <path d="M816 43 H845 V149"/><circle cx="845" cy="149" r="3"/>
-        <path d="M207 629 V594 L253 557"/><circle cx="253" cy="557" r="3"/>
+        <path d="M816 43 H793 V170"/><circle cx="793" cy="170" r="3"/>
+        <path d="M207 629 V594 L320 507"/><circle cx="320" cy="507" r="3"/>
       </svg>
       {% for item in config.extra.products %}
       <div class="desk-label desk-{{ item.id }}" data-product="{{ item.id }}" data-repository="{{ item.repo }}" data-feed="{{ item.feed }}">
