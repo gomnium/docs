@@ -1,20 +1,23 @@
 <header class="site-header md-header" data-md-component="header"{% if not guide and not error_page %} data-landing{% endif %}>
-  <a class="site-brand" href="{{ root }}" aria-label="Gomnium home"><svg aria-hidden="true" viewBox="0 0 64 68" width="30" height="32"><path fill="currentColor" d="M32 1 59 16.5 46 24 32 16 17 24.5v17L32 50l13-7.5V37H32V24.5h27v26L32 66 3 49.5v-32Z"/></svg>Gomnium</a>
+  <div class="site-identity">
+    {% if guide %}<button class="site-icon site-guides" type="button" aria-label="Open guides" aria-expanded="false" title="Open guides">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>{% endif %}
+    <a class="site-brand" href="{{ root }}" aria-label="Gomnium home"><svg aria-hidden="true" viewBox="0 0 64 68" width="30" height="32"><path fill="currentColor" d="M32 1 59 16.5 46 24 32 16 17 24.5v17L32 50l13-7.5V37H32V24.5h27v26L32 66 3 49.5v-32Z"/></svg>Gomnium</a>
+  </div>
   <nav class="site-projects" aria-label="Projects">
     {% for slug, title in [('gomnium','Framework'), ('skeleton','Skeleton'), ('gomlin','Gomlin'), ('plugins','Plugins')] %}
       <a href="{{ root }}{{ slug }}/"{% if active == slug %} aria-current="location"{% endif %}>{{ title }}</a>
     {% endfor %}
   </nav>
   <div class="site-tools">
-    {% if guide %}<label class="site-guides" for="__drawer">☰ Guides</label>{% endif %}
-    <div class="theme-picker">
-      <button class="site-icon site-theme" type="button" aria-label="Theme" aria-expanded="false" aria-controls="theme-options" title="Theme">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2v14a7 7 0 0 1 0-14Z" fill="currentColor"/></svg>
-      </button>
-      <fieldset id="theme-options" hidden><legend>Theme</legend>
-        {% for mode in ["system", "light", "dark"] %}<label><input type="radio" name="site-theme" value="{{ mode }}"> {{ mode | capitalize }}</label>{% endfor %}
-      </fieldset>
-    </div>
+    <button class="site-icon site-theme" type="button" aria-label="Switch theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g data-mode="system"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></g>
+        <g data-mode="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path data-mode="dark" d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/>
+      </svg>
+    </button>
     <button class="site-icon site-search" type="button" aria-label="Search documentation" title="Search documentation" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg>
     </button>

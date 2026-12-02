@@ -1,7 +1,7 @@
 (() => {
   const header = document.querySelector(".site-header");
   const theme = header.querySelector(".site-theme");
-  const options = header.querySelector("#theme-options");
+  const nextMode = {system: "light", light: "dark", dark: "system"};
   const system = matchMedia("(prefers-color-scheme: dark)");
   const key = "gomnium-site-theme";
   let choice = "system";
@@ -10,8 +10,8 @@
     const dark = choice === "dark" || (choice === "system" && system.matches);
     document.body.dataset.mdColorScheme = dark ? "slate" : "default";
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
-    options.querySelector('input[value="' + choice + '"]').checked = true;
-    theme.title = theme.ariaLabel = "Theme: " + choice;
+    theme.dataset.mode = choice;
+    theme.title = theme.ariaLabel = "Theme: " + choice + ". Switch to " + nextMode[choice];
   }
   function restore() {
     try {
@@ -24,23 +24,26 @@
   function updateHeader() {
     header.classList.toggle("is-scrolled", window.scrollY > 8);
   }
-  function showOptions(open) {
-    options.hidden = !open;
-    theme.setAttribute("aria-expanded", String(open));
-    if (open) options.querySelector(":checked").focus();
-  }
-  theme.addEventListener("click", () => showOptions(options.hidden));
-  options.addEventListener("change", event => {
-    choice = event.target.value;
+  theme.addEventListener("click", () => {
+    choice = nextMode[choice];
     try { localStorage.setItem(key, choice); } catch {}
     applyTheme();
   });
-  document.addEventListener("click", event => {
-    if (!event.target.closest(".theme-picker")) showOptions(false);
-  });
-  header.querySelector(".theme-picker").addEventListener("focusout", event => {
-    if (!event.currentTarget.contains(event.relatedTarget)) showOptions(false);
-  });
+
+  const guides = header.querySelector(".site-guides");
+  if (guides) {
+    const drawer = document.getElementById("__drawer");
+    function syncDrawer() {
+      guides.setAttribute("aria-expanded", String(drawer.checked));
+      guides.title = guides.ariaLabel = drawer.checked ? "Close guides" : "Open guides";
+    }
+    guides.addEventListener("click", () => drawer.click());
+    drawer.addEventListener("change", syncDrawer);
+    matchMedia("(min-width: 56em)").addEventListener("change", event => {
+      if (event.matches && drawer.checked) drawer.click();
+    });
+    syncDrawer();
+  }
   system.addEventListener("change", applyTheme);
   window.addEventListener("storage", event => { if (!event.key || event.key === key) restore(); });
   window.addEventListener("scroll", updateHeader, { passive: true });
@@ -106,9 +109,6 @@
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       openSearch();
-    } else if (event.key === "Escape" && !options.hidden) {
-      showOptions(false);
-      theme.focus();
     }
   });
 })();
