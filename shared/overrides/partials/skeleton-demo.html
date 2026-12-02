@@ -1,0 +1,13 @@
+<dialog id="skeleton-demo" class="terminal-console" aria-labelledby="skeleton-demo-title">
+  <div class="terminal-controls">
+    <strong id="skeleton-demo-title">Run Skeleton locally</strong>
+    <form method="dialog"><button autofocus>Close</button></form>
+  </div>
+  <p>With Git and Docker Compose installed, run these commands in your terminal.</p>
+  <pre><code>git clone https://github.com/gomnium/skeleton.git
+cd skeleton
+docker compose up --build -d --wait app</code></pre>
+  <button type="button" class="demo-copy">Copy commands</button>
+  <span role="status"></span>
+  <p>When the app is ready, open <a href="http://127.0.0.1:8080/" target="_blank" rel="noopener">127.0.0.1:8080</a>.</p>
+</dialog>

@@ -11,8 +11,14 @@
       </div>{% endif %}
       <div class="hero-actions">
         <a class="landing-guide" href="{{ guide_url }}">{{ guide_label }} <span aria-hidden="true">→</span></a>
-        {% if secondary_url %}<a class="landing-repo" href="{{ secondary_url }}">{{ secondary_label }}</a>{% endif %}
+        {% if secondary_url %}<a class="landing-repo" href="{{ secondary_url }}">{% if secondary_label == "GitHub" %}{% include "partials/github-mark.html" %}{% endif %}{{ secondary_label }}</a>{% endif %}
+        {% if project == "skeleton" %}
+          <button type="button" class="landing-demo" aria-haspopup="dialog" aria-controls="skeleton-demo">
+            <span aria-hidden="true">{% include ".icons/simple/docker.svg" %}</span>Demo
+          </button>
+        {% endif %}
       </div>
+      {% if project == "skeleton" %}{% include "partials/skeleton-demo.html" %}{% endif %}
       {% if footnote_url %}<a class="hero-footnote" href="{{ footnote_url }}">{{ footnote }}</a>
       {% elif footnote %}<p class="hero-footnote">{{ footnote }}</p>{% endif %}
     </div>

@@ -22,7 +22,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg>
     </button>
     <a href="{{ root }}gomnium/contributing/development-setup/">Contribute</a>
-    <a href="https://github.com/gomnium">GitHub</a>
+    <a class="site-icon" href="{{ config.repo_url if config is defined and active != 'plugins' else 'https://github.com/gomnium' }}" aria-label="View on GitHub" title="View on GitHub">{% include "partials/github-mark.html" %}</a>
   </div>
 </header>
 <dialog id="site-search" aria-label="Search documentation" data-root="{{ root }}">

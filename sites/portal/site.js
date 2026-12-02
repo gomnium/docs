@@ -50,6 +50,29 @@
   window.addEventListener("pageshow", restore);
   restore();
 
+  const demo = document.querySelector("#skeleton-demo");
+  if (demo) {
+    const status = demo.querySelector('[role="status"]');
+    document.querySelector(".landing-demo").addEventListener("click", () => {
+      status.textContent = "";
+      demo.showModal();
+    });
+    demo.querySelector(".demo-copy").addEventListener("click", async () => {
+      const code = demo.querySelector("code");
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        status.textContent = "Copied.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = "Commands selected. Use your device’s copy action.";
+      }
+    });
+  }
+
   const dialog = document.querySelector("#site-search");
   const input = dialog.querySelector("input");
   const results = dialog.querySelector("ul");
