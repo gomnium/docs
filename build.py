@@ -1,6 +1,6 @@
 """Assemble the public project guides and render one GitHub Pages artifact."""
 import argparse
-from html import escape
+from jinja2 import Environment
 import json
 import os
 from pathlib import Path
@@ -111,7 +111,9 @@ def main():
             shutil.copytree(site, output / project.lower())
         shutil.copytree(ROOT / "sites/portal", output / "portal")
         homepage = (ROOT / "sites/index.html").read_text(encoding="utf-8")
-        (output / "index.html").write_text(homepage.replace("{{ base_url }}", escape(base_url)), encoding="utf-8")
+        template = Environment(autoescape=True).from_string(homepage)
+        commands = json.loads((ROOT / "terminal.json").read_text())
+        (output / "index.html").write_text(template.render(base_url=base_url, terminal=commands), encoding="utf-8")
         shutil.copyfile(output / "gomnium/404.html", output / "404.html")
         shutil.rmtree(ROOT / "site", ignore_errors=True)
         shutil.copytree(output, ROOT / "site")
