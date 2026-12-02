@@ -1,16 +1,16 @@
 <details class="landing-downloads">
   <summary>Download <span aria-hidden="true">▾</span></summary>
   <div class="download-panel">
-    <p>Latest main build</p>
+    <p>Latest main build · Client and server</p>
     <ul>
       {% set release = "https://github.com/gomnium/Gomlin/releases/latest/download/" %}
-      {% for platform, package, asset in [
-        ("Windows · x64", "Dashboard client", "gomlin-windows-amd64.zip"),
-        ("macOS · Apple silicon", "Client and server", "gomlin-darwin-arm64.tar.gz"),
-        ("macOS · Intel", "Client and server", "gomlin-darwin-amd64.tar.gz"),
-        ("Linux · x64", "Client and server", "gomlin-linux-amd64.tar.gz")
+      {% for platform, architecture, asset in [
+        ("Windows", "x64", "gomlin-windows-amd64.zip"),
+        ("macOS", "Apple silicon", "gomlin-darwin-arm64.tar.gz"),
+        ("macOS", "Intel", "gomlin-darwin-amd64.tar.gz"),
+        ("Linux", "x64", "gomlin-linux-amd64.tar.gz")
       ] %}
-        <li><a href="{{ release ~ asset }}">{{ platform }}<small>{{ package }}</small></a></li>
+        <li><a href="{{ release ~ asset }}">{{ platform }} <small>{{ architecture }}</small></a></li>
       {% endfor %}
     </ul>
   </div>
