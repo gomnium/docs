@@ -109,6 +109,7 @@ def main():
         for project in ("Gomnium", "Gomlin", "Skeleton"):
             site = build_project(project, sources, temp / project, base_url)
             shutil.copytree(site, output / project.lower())
+        shutil.copytree(ROOT / "sites/portal", output / "portal")
         homepage = (ROOT / "sites/index.html").read_text(encoding="utf-8")
         (output / "index.html").write_text(homepage.replace("{{ base_url }}", escape(base_url)), encoding="utf-8")
         shutil.copyfile(output / "gomnium/404.html", output / "404.html")

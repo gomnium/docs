@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Gomnium documentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gomnium · Projects and documentation</title>
+  <meta name="description" content="Explore the Gomnium Go framework, Skeleton starter app, Gomlin agent workflows and plugins.">
+  <link rel="canonical" href="{{ base_url }}">
+  <link rel="icon" href="gomnium/assets/favicon.svg">
+  <link rel="stylesheet" href="portal/home.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gomnium">
   <meta property="og:description" content="A modular Go framework, a starter app and agent workflows for building software.">
@@ -11,9 +16,94 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1536">
   <meta property="og:image:height" content="1024">
-  <meta http-equiv="refresh" content="0;url=gomnium/">
 </head>
 <body>
-  <a href="gomnium/">Gomnium documentation</a>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="gomnium/assets/favicon.svg" alt="" width="31" height="32">Gomnium</a>
+      <nav aria-label="Community"><a href="gomnium/contributing/development-setup/">Contribute</a><a href="https://github.com/gomnium">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="gomnium/assets/landing/night.jpg">
+          <img src="gomnium/assets/landing/day.jpg" width="1536" height="1024" alt="">
+        </picture>
+        <div class="intro">
+          <h1>Gomnium</h1>
+          <p>Open-source tools for building Go applications and working with coding agents.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap directory" id="projects">
+      <nav class="selector" aria-label="Choose a project">
+        <h2>Explore projects</h2>
+        <div class="choices">
+          <a href="#framework">Framework</a>
+          <a href="#skeleton">Skeleton</a>
+          <a href="#gomlin">Gomlin</a>
+          <a href="#plugins">Plugins</a>
+        </div>
+      </nav>
+      <div class="guides">
+        <section id="framework" tabindex="-1">
+          <h2>Framework</h2>
+          <p>Build a Go service from modules for routing, storage, caching and scheduling.</p>
+          <ul>
+            <li><a href="gomnium/">Framework overview</a></li>
+            <li><a href="gomnium/getting-started/">Run your first Go example</a></li>
+            <li><a href="gomnium/modules/">Module reference</a></li>
+            <li><a href="gomnium/vue/">Vue component library</a></li>
+          </ul>
+        </section>
+        <section id="skeleton" tabindex="-1">
+          <h2>Skeleton</h2>
+          <p>Start with a working application that connects a Go backend to a Vue interface.</p>
+          <ul>
+            <li><a href="skeleton/">Skeleton overview</a></li>
+            <li><a href="skeleton/getting-started/">Run Skeleton with Docker</a></li>
+            <li><a href="skeleton/architecture/">Application architecture</a></li>
+          </ul>
+        </section>
+        <section id="gomlin" tabindex="-1">
+          <h2>Gomlin</h2>
+          <p>Take an issue from planning through implementation and review with coding agents.</p>
+          <ul>
+            <li><a href="gomlin/">Gomlin overview</a></li>
+            <li><a href="gomlin/getting-started/">Connect your first repository</a></li>
+            <li><a href="gomlin/features/issues/">Follow an issue through review</a></li>
+            <li><a href="gomlin/reference/">CLI and API reference</a></li>
+          </ul>
+        </section>
+        <section id="plugins" tabindex="-1">
+          <h2>Plugins</h2>
+          <p>Add tools to your application. Monitor shows database connections, cache activity and scheduled jobs.</p>
+          <ul>
+            <li><a href="gomnium/plugin-monitor/">Monitor plugin guide</a></li>
+            <li><a href="https://github.com/gomnium/plugin-monitor">Monitor source on GitHub</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    const choices = document.querySelectorAll(".choices a")
+    const sections = document.querySelectorAll(".guides section")
+
+    function showProject() {
+      const current = Array.from(sections).find(section => "#" + section.id === location.hash) || sections[0]
+      for (const section of sections) section.hidden = section !== current
+      for (const choice of choices) {
+        if (choice.hash === "#" + current.id) choice.setAttribute("aria-current", "location")
+        else choice.removeAttribute("aria-current")
+      }
+    }
+
+    showProject()
+    window.addEventListener("hashchange", showProject)
+  </script>
 </body>
 </html>
