@@ -31,7 +31,7 @@ class Page(HTMLParser):
 class DocumentationSite(unittest.TestCase):
     def test_landing_leads_to_guide(self):
         page = Page(Path("site/index.html"))
-        self.assertTrue(any(a.get("class") == "landing-brand" for a in page.links))
+        self.assertTrue(any(a.get("class") == "site-brand" for a in page.links))
         self.assertEqual(page.articles, 0)
         guide, = [a for a in page.links if a.get("class") == "landing-guide"]
         self.assertEqual((Path("site") / guide["href"]).resolve(), Path("site/guide").resolve())

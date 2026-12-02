@@ -19,3 +19,5 @@ python -m http.server 8000 --directory site
 Open http://localhost:8000/. The build fetches the public default branches of Gomnium, Gomlin, Skeleton, Vue and plugin-monitor. For local changes, pass `--sources /path/to/checkouts` with sibling checkouts using lowercase folder names or their GitHub repository names.
 
 Edit each landing page in `sites/<project>/`. The Documentation workflow deploys on changes to this repository, refreshes project content hourly and accepts manual runs. Pull requests build and validate the site.
+
+The organization homepage lists project documentation followed by the milestones in [roadmap.json](roadmap.json). Add a milestone with a label, title and description. Set `done` to true to hide it. All pages use the header in `shared/overrides/partials/site-header.html` and the palette in `sites/portal/site.css`.

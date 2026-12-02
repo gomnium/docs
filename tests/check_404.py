@@ -12,13 +12,16 @@ class ErrorPage(HTMLParser):
         self.bases = []
         self.links = set()
         self.assets = set()
+        self.in_main = False
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == "main":
+            self.in_main = True
         if tag == "base":
             self.bases.append(attrs["href"])
-        elif tag == "a":
+        elif tag == "a" and self.in_main:
             self.links.add(attrs["href"])
         elif tag in {"img", "link"}:
             self.assets.add(attrs.get("src") or attrs["href"])
@@ -38,9 +41,11 @@ def check(site, project):
     guide = project["extra"]["landing"]["guide"]
     if page.links != {"./", guide}:
         raise ValueError(f"Unexpected 404 navigation: {page.links}")
-    if page.assets != {project["theme"]["favicon"], "assets/stylesheets/error.css"}:
+    root = project["extra"]["org_root"]
+    shared = {root + "portal/site.css", root + "portal/error.css"}
+    if page.assets != {project["theme"]["favicon"]} | shared:
         raise ValueError(f"Unexpected 404 assets: {page.assets}")
-    for href in page.links | page.assets:
+    for href in page.links | (page.assets - shared):
         resolved = urlsplit(urljoin(base, href))
         if resolved.netloc != urlsplit(base).netloc or not resolved.path.startswith(prefix):
             raise ValueError(f"404 target leaves the Pages deployment: {href}")

@@ -4,7 +4,7 @@ site_name = "Gomlin"
 repo_url = "https://github.com/gomnium/gomlin"
 repo_name = "GitHub"
 edit_uri = "edit/main/docs/"
-extra_css = ["assets/stylesheets/docs.css"]
+
 site_description = "Turn issues into reviewed code changes with the AI agents you choose."
 nav = [
   { "Home" = "index.md" },

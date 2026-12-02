@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ config.extra.org_root }}portal/site.css">
+{% endblock %}
+{% block header %}
+  {% set root = config.extra.org_root %}
+  {% set active = "plugins" if page and page.url == "plugin-monitor/" else config.extra.project_slug %}
+  {% set guide = page and not page.is_homepage %}
+  {% include "partials/site-header.html" %}
+{% endblock %}
+{% block content %}
+  {{ super() }}
+  {% if page.edit_url %}{% include "partials/contribute.html" %}{% endif %}
+{% endblock %}

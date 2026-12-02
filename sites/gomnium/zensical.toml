@@ -5,7 +5,7 @@ site_description = "A modular Go framework with clear conventions and Markdown g
 repo_url = "https://github.com/gomnium/gomnium"
 repo_name = "GitHub"
 edit_uri = "edit/main/docs/"
-extra_css = ["assets/stylesheets/docs.css"]
+
 nav = [
   { "Home" = "index.md" },
   { "Getting started" = "getting-started.md" },

@@ -15,9 +15,14 @@
     }
   </script>
   <link rel="icon" href="{{ config.theme.favicon | e }}">
-  <link rel="stylesheet" href="assets/stylesheets/error.css">
+  <link rel="stylesheet" href="{{ config.extra.org_root }}portal/error.css">
+<link rel="stylesheet" href="{{ config.extra.org_root }}portal/site.css">
 </head>
-<body>
+<body data-md-color-scheme="default">
+  {% set root = config.extra.org_root %}
+  {% set active = "" %}
+  {% set error_page = true %}
+  {% include "partials/site-header.html" %}
   <main aria-labelledby="error-title">
     <a class="brand" href="./"><img src="{{ config.theme.favicon | e }}" width="32" height="32" alt=""> {{ config.site_name | e }}</a>
     <p class="code">404</p>

@@ -1,0 +1,19 @@
+<header class="site-header md-header" data-md-component="header">
+  <a class="site-brand" href="{{ root }}" aria-label="Gomnium home"><svg aria-hidden="true" viewBox="0 0 64 68" width="30" height="32"><path fill="currentColor" d="M32 1 59 16.5 46 24 32 16 17 24.5v17L32 50l13-7.5V37H32V24.5h27v26L32 66 3 49.5v-32Z"/></svg>Gomnium</a>
+  <nav class="site-projects" aria-label="Projects">
+    {% for slug, title in [('gomnium','Framework'), ('skeleton','Skeleton'), ('gomlin','Gomlin'), ('plugins','Plugins')] %}
+      <a href="{{ root }}{{ slug }}/"{% if active == slug %} aria-current="location"{% endif %}>{{ title }}</a>
+    {% endfor %}
+  </nav>
+  <div class="site-tools">
+    {% if guide %}<label class="site-guides" for="__drawer">☰ Guides</label>{% endif %}
+    <button class="site-theme" type="button" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">◐</span></button>
+    {% if not error_page and config is defined and "search" in config.plugins and config.plugins.search.config.enabled %}
+      <label class="md-header__button md-icon" for="__search" aria-label="Search">{% include ".icons/material/magnify.svg" %}</label>
+      {% include "partials/search.html" %}
+    {% endif %}
+    <a href="{{ root }}gomnium/contributing/development-setup/">Contribute</a>
+    <a href="https://github.com/gomnium">GitHub</a>
+  </div>
+</header>
+<script src="{{ root }}portal/theme.js"></script>

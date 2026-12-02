@@ -1,6 +1,6 @@
 """Assemble the public project guides and render one GitHub Pages artifact."""
 import argparse
-from html import escape
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 import json
 import os
 from pathlib import Path
@@ -67,6 +67,7 @@ def build_project(name, sources, stage, base_url):
     docs = stage / "docs"
     shutil.copytree(source / "docs", docs)
     shutil.copytree(ROOT / "sites" / slug, stage, dirs_exist_ok=True)
+    shutil.copytree(ROOT / "shared/overrides", stage / "overrides", dirs_exist_ok=True)
     if name == "Skeleton":
         shutil.copytree(source / "frontend/assets/desk", docs / "assets/images", dirs_exist_ok=True)
     if name == "Gomnium":
@@ -75,6 +76,8 @@ def build_project(name, sources, stage, base_url):
     run = int(os.environ.get("GITHUB_RUN_ID", "0"))
     config = stage / "zensical.toml"
     content = config.read_text().replace("[project]\n", f'[project]\nsite_url = {json.dumps(base_url + slug + "/")}\n', 1)
+    org_root = json.dumps(urlsplit(base_url).path or "/")
+    content = content.replace("[project.extra]", f'[project.extra]\norg_root = {org_root}\nproject_slug = "{slug}"', 1)
     landing = tomllib.loads(content)["project"]["extra"]["landing"]
     if path := landing.get("roadmap_file"):
         content += roadmap_config(stage / path)
@@ -110,8 +113,17 @@ def main():
             site = build_project(project, sources, temp / project, base_url)
             shutil.copytree(site, output / project.lower())
         shutil.copytree(ROOT / "sites/portal", output / "portal")
-        homepage = (ROOT / "sites/index.html").read_text(encoding="utf-8")
-        (output / "index.html").write_text(homepage.replace("{{ base_url }}", escape(base_url)), encoding="utf-8")
+        templates = Environment(loader=FileSystemLoader([ROOT / "sites", ROOT / "shared/overrides"]),
+                                autoescape=select_autoescape(["html"]))
+        roadmap = json.loads((ROOT / "roadmap.json").read_text())
+        for slug, template, title in [("", "index.html", "Gomnium · Projects and documentation"),
+                                      ("plugins", "plugins.html", "Plugins · Gomnium")]:
+            directory = output / slug
+            directory.mkdir(exist_ok=True)
+            html = templates.get_template(template).render(root=urlsplit(base_url).path, base_url=base_url,
+                active=slug, canonical=base_url + (slug + "/" if slug else ""), title=title,
+                milestones=[m for m in roadmap["milestones"] if not m.get("done")] if roadmap["enabled"] else [])
+            (directory / "index.html").write_text(html, encoding="utf-8")
         shutil.copyfile(output / "gomnium/404.html", output / "404.html")
         shutil.rmtree(ROOT / "site", ignore_errors=True)
         shutil.copytree(output, ROOT / "site")

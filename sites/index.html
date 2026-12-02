@@ -3,40 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gomnium · Projects and documentation</title>
+  <title>{{ title }}</title>
   <meta name="description" content="Explore the Gomnium Go framework, Skeleton starter app, Gomlin agent workflows and plugins.">
-  <link rel="canonical" href="{{ base_url }}">
-  <link rel="icon" href="gomnium/assets/favicon.svg">
-  <link rel="stylesheet" href="portal/home.css">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="icon" href="{{ root }}gomnium/assets/favicon.svg">
+  <link rel="stylesheet" href="{{ root }}portal/home.css">
+  <link rel="stylesheet" href="{{ root }}portal/site.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gomnium">
   <meta property="og:description" content="A modular Go framework, a starter app and agent workflows for building software.">
-  <meta property="og:url" content="{{ base_url }}">
+  <meta property="og:url" content="{{ canonical }}">
   <meta property="og:image" content="{{ base_url }}portal/workbench.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1536">
   <meta property="og:image:height" content="1024">
 </head>
-<body>
+<body class="org-home" data-md-color-scheme="default">
   <a class="skip" href="#projects">Skip to projects</a>
-  <header>
-    <a class="brand" href="./" aria-label="Gomnium home"><svg aria-hidden="true" viewBox="0 0 64 68" width="31" height="32"><path fill="currentColor" d="M32 1 59 16.5 46 24 32 16 17 24.5v17L32 50l13-7.5V37H32V24.5h27v26L32 66 3 49.5v-32Z"/></svg>Gomnium</a>
-    <nav aria-label="Projects"><a href="gomnium/">Framework</a><a href="skeleton/">Skeleton</a><a href="gomlin/">Gomlin</a><a href="gomnium/plugin-monitor/">Plugins</a></nav>
-  </header>
-  <main>
+  {% include "partials/site-header.html" %}
+  {% block main %}<main>
     <section class="poster" aria-labelledby="title">
       <div class="intro"><h1 id="title">Gomnium</h1>
         <p>Build Go applications and guide coding agents from issue to review.</p>
         <a class="explore" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a>
       </div>
     </section>
-    <section class="catalog" id="projects" aria-label="Project directory">
+    <section id="projects"><h2 class="section-title">Documentation</h2><div class="catalog">
       <a href="gomnium/"><h2>Framework</h2><p>Build a Go service with modules for routing, storage, and scheduling.</p></a>
       <a href="skeleton/"><h2>Skeleton</h2><p>Run a working Go and Vue app locally, then make it yours.</p></a>
       <a href="gomlin/"><h2>Gomlin</h2><p>Plan, implement, and review issues with the coding agents you choose.</p></a>
-      <a href="gomnium/plugin-monitor/"><h2>Plugins</h2><p>Use Monitor to inspect database connections, cache activity, and jobs.</p></a>
-    </section>
-  </main>
-  <footer><a href="gomnium/contributing/development-setup/">Contributor guide</a><a href="https://github.com/gomnium">GitHub ↗</a></footer>
+      <a href="plugins/"><h2>Plugins</h2><p>Use Monitor to inspect database connections, cache activity, and jobs.</p></a>
+    </div></section>
+    {% if milestones %}<section class="org-roadmap"><h2 class="section-title">Roadmap</h2>
+      <ol>{% for item in milestones %}<li><small>{{ item.label }}</small><h3>{{ item.title }}</h3><p>{{ item.description }}</p></li>{% endfor %}</ol>
+    </section>{% endif %}
+  </main>{% endblock %}
+
 </body>
 </html>
