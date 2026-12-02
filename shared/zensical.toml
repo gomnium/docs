@@ -1,7 +1,6 @@
 [project]
 copyright = '<strong>Made with care by the Gomnium team</strong> · Docs powered by <a href="https://zensical.org/">Zensical</a>'
 repo_name = "GitHub"
-edit_uri = "edit/main/docs/"
 
 [project.extra]
 generator = false

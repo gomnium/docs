@@ -21,6 +21,27 @@ ROOT = Path(__file__).resolve().parent
 PROJECT_SITES = {"Gomnium": "Framework", "Gomlin": "Gomlin", "Skeleton": "Skeleton"}
 README_PROJECTS = ("Vue", "plugin-monitor")
 
+# Exact inputs from repositories that still use the original docs directory.
+LEGACY_GUIDES = {
+    "Gomnium": ("agents.md", "getting-started.md", "modules.md"),
+    "Gomlin": (
+        "architecture.md", "getting-started.md", "guide.md", "development/testing.md",
+        "features/acp.md", "features/issues.md", "features/providers.md", "features/tui.md",
+        "features/workers.md", "features/images/live-context-meter.png",
+        "reference/api.md", "reference/configuration.md", "reference/index.md",
+    ),
+    "Skeleton": ("architecture.md", "getting-started.md", "development/documentation.md"),
+}
+# The original Framework module index did not link these published providers.
+LEGACY_PROVIDERS = (
+    "auth/github", "auth/ldap", "auth/local", "auth/middleware/rbac", "auth/oidc",
+    "auth/rbac/store/orm", "locale/store/orm", "mailer/queue/orm", "mailer/smtp",
+)
+MODULE_README = re.compile(
+    r"(?<=\()https://github\.com/gomnium/gomnium/blob/main/([a-z0-9_/-]+/README\.md)(?=\))",
+    re.IGNORECASE,
+)
+
 
 def git(repo, *args):
     return subprocess.check_output(["git", "-C", repo, *args], text=True).strip()
@@ -38,7 +59,10 @@ def import_readme(source, path, output, repo):
         dest = posixpath.normpath(str(path.parent / target))
         return f"](https://github.com/gomnium/{repo}/blob/main/{dest})"
 
-    body = (source / path).read_text()
+    readme = source.resolve() / path
+    if readme.resolve() != readme:
+        raise ValueError(f"Expected a regular README at {readme}")
+    body = readme.read_text()
     output.parent.mkdir(parents=True, exist_ok=True)
     edit = f"https://github.com/gomnium/{repo}/edit/main/{path}"
     output.write_text(f"---\nsource_edit: {edit}\n---\n\n" + re.sub(r"\]\(([^\s()]+)\)", link, body))
@@ -49,17 +73,53 @@ def checkout(sources, name):
     return local if local.is_dir() else sources / name
 
 
-def framework_references(sources, docs):
+def copy_public_tree(source, destination):
+    """Stage publishable files without following links into sibling source trees."""
+    def exclude(directory, entries):
+        return [entry for entry in entries if entry == "internal" or (Path(directory) / entry).is_symlink()]
+
+    shutil.copytree(source, destination, dirs_exist_ok=True, ignore=exclude)
+
+
+def stage_public_docs(name, source, docs, sha):
+    source_docs = source.resolve() / "docs"
+    public = source_docs / "public"
+    if source_docs.is_symlink() or public.is_symlink():
+        raise ValueError(f"Expected a public documentation directory in {source}")
+    if public.is_dir():
+        copy_public_tree(public, docs)
+        return "docs/public"
+
+    for filename in LEGACY_GUIDES[name]:
+        path = source_docs / filename
+        if path.resolve() != path:
+            raise ValueError(f"Invalid public guide: {path}")
+        target = docs / filename
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if name == "Gomlin" and path.suffix == ".md":
+            # Historical guides link to decision records that now live only on GitHub.
+            decisions = f"https://github.com/gomnium/gomlin/blob/{sha}/docs/decisions/"
+            body = re.sub(r"(?<=\]\()(?:\.\./)*decisions/", decisions, path.read_text())
+            target.write_text(body, encoding="utf-8")
+        else:
+            shutil.copyfile(path, target)
+    return "docs"
+
+
+def framework_references(sources, docs, source_dir):
+    framework = checkout(sources, "Gomnium")
     reference = docs / "modules.md"
     index = reference.read_text()
-    for file in git(checkout(sources, "Gomnium"), "ls-files", "*/README.md").splitlines():
-        p = Path(file)
-        if 'internal' in p.parts or p.parts[0] == 'docs':
-            continue
-        target = Path("reference") / p.parent / "index.md"
-        import_readme(checkout(sources, "Gomnium"), p, docs / target, "Gomnium")
-        index = index.replace(f"https://github.com/gomnium/Gomnium/blob/main/{file}", str(target))
-    reference.write_text(index)
+    files = set(MODULE_README.findall(index))
+    if source_dir == "docs":
+        files.update(f"{directory}/README.md" for directory in LEGACY_PROVIDERS)
+    for file in sorted(files):
+        path = Path(file)
+        if path.is_absolute() or "internal" in path.parts or path.parts[0] == "docs":
+            raise ValueError(f"Invalid public module README: {file}")
+        target = Path("reference") / path.parent / "index.md"
+        import_readme(framework, path, docs / target, "Gomnium")
+    reference.write_text(MODULE_README.sub(lambda match: f"reference/{Path(match[1]).parent}/index.md", index))
     for repo in README_PROJECTS:
         import_readme(checkout(sources, repo), Path("README.md"), docs / (repo.lower() + ".md"), repo)
 
@@ -73,7 +133,7 @@ def merge_settings(defaults, overrides):
             defaults[key] = value
 
 
-def write_project_config(config, slug, base_url, sha, version):
+def write_project_config(config, slug, base_url, sha, version, source_dir):
     settings = tomllib.loads((ROOT / "shared/zensical.toml").read_text())
     project = settings["project"]
     overrides = tomllib.loads(config.read_text())
@@ -81,6 +141,7 @@ def write_project_config(config, slug, base_url, sha, version):
     for palette in project["theme"]["palette"]:
         if "scheme" in palette:
             palette.update(overrides.get("palette_colors", {}))
+    project["edit_uri"] = f"edit/main/{source_dir}/"
     project["site_url"] = base_url + slug + "/"
     project["repo_url"] = f"https://github.com/gomnium/{slug}"
     project["extra"].update(
@@ -95,22 +156,37 @@ def build_project(name, sources, stage, base_url):
     slug = name.lower()
     source = checkout(sources, name)
     docs = stage / "docs"
-    shutil.copytree(source / "docs", docs)
+    sha = git(source, "rev-parse", "HEAD")
+    source_dir = stage_public_docs(name, source, docs, sha)
     shutil.copytree(ROOT / "shared/assets", docs / "assets", dirs_exist_ok=True)
-    shutil.copytree(ROOT / "sites" / slug, stage, dirs_exist_ok=True)
+    overlay = ROOT / "sites" / slug
+    copy_public_tree(overlay / "docs", docs)
+    shutil.copyfile(overlay / "zensical.toml", stage / "zensical.toml")
     shutil.copytree(ROOT / "shared/overrides", stage / "overrides", dirs_exist_ok=True)
     if name == "Gomnium":
-        framework_references(sources, docs)
-    sha = git(source, "rev-parse", "HEAD")
+        copy_public_tree(ROOT / "docs/public", docs)
+        framework_references(sources, docs, source_dir)
     run = int(os.environ.get("GITHUB_RUN_ID", "0"))
     version = "main." + sha[:8]
-    write_project_config(stage / "zensical.toml", slug, base_url, sha, version)
+    write_project_config(stage / "zensical.toml", slug, base_url, sha, version, source_dir)
     subprocess.run([sys.executable, "-m", "zensical", "build", "--clean", "--strict"], cwd=stage, check=True)
     (stage / "site/version.json").write_text(json.dumps(dict(project=slug, tag=version, commit=sha, pipeline=run)))
     if name == "Gomlin":
         subprocess.run([sys.executable, "-m", "unittest", "test_gomlin"], cwd=stage, check=True,
                        env={**os.environ, "PYTHONPATH": os.pathsep.join(map(str, (ROOT, ROOT / "tests")))})
     return stage / "site"
+
+
+def write_search_index(output, projects):
+    # Reuse the generated Zensical section indexes across the whole site.
+    search = [["Gomnium", "", "Projects and documentation", "Organization"],
+              ["Plugins", "plugins/", "Monitor and extensions", "Organization"]]
+    for project, name in projects.items():
+        slug = project.lower()
+        for item in json.loads((output / slug / "search.json").read_text())["items"]:
+            plain = unescape(re.sub(r"<[^>]*>", " ", item["text"]))
+            search.append([unescape(item["title"]), slug + "/" + item["location"], plain, name])
+    (output / "portal/search.json").write_text(json.dumps(search, ensure_ascii=False))
 
 
 def main():
@@ -146,15 +222,7 @@ def main():
                 active=slug, canonical=base_url + (slug + "/" if slug else ""), title=title,
                 milestones=roadmap, terminal=terminal)
             (directory / "index.html").write_text(html, encoding="utf-8")
-        # Reuse the generated Zensical section indexes across the whole site.
-        search = [["Gomnium", "", "Projects and documentation", "Organization"],
-                  ["Plugins", "plugins/", "Monitor and extensions", "Organization"]]
-        for project, name in PROJECT_SITES.items():
-            slug = project.lower()
-            for item in json.loads((output / slug / "search.json").read_text())["items"]:
-                plain = unescape(re.sub(r"<[^>]*>", " ", item["text"]))
-                search.append([unescape(item["title"]), slug + "/" + item["location"], plain, name])
-        (output / "portal/search.json").write_text(json.dumps(search, ensure_ascii=False))
+        write_search_index(output, PROJECT_SITES)
         error_page = templates.get_template("404.html").render(
             root=root, page_base=root, site_name="Gomnium", favicon="gomnium/assets/favicon.svg",
             guide_url="./#projects", guide_label="Browse projects",

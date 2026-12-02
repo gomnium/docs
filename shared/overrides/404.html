@@ -16,6 +16,31 @@
   <base href="{{ page_base }}">
   <link rel="icon" href="{{ favicon | e }}">
   <link rel="stylesheet" href="{{ root }}portal/site.css">
+  {% if config is not defined %}
+  <script>
+    const projectRoot = {{ (root ~ "gomlin/") | tojson }};
+    const retired = new Map([
+      ["decisions", "architecture/"],
+      ["decisions/providers/0002-provider-contract", "features/providers/"],
+      ["decisions/providers/0012-forge-accounts", "features/providers/"],
+      ["decisions/runtime/0001-server-api", "architecture/"],
+      ["decisions/runtime/0006-acp-workspaces", "architecture/"],
+      ["decisions/runtime/0007-manual-workers-and-skills", "architecture/"],
+      ["decisions/runtime/0009-developer-access", "architecture/"],
+      ["decisions/workflow/0003-provider-drafts", "features/issues/"],
+      ["decisions/workflow/0004-policy-and-verification", "features/issues/"],
+      ["decisions/workflow/0005-capacity-and-recovery", "features/issues/"],
+      ["decisions/workflow/0008-interrupted-turns", "features/issues/"],
+      ["decisions/workflow/0010-external-outcomes", "features/issues/"],
+      ["decisions/workflow/0011-review-checkpoints", "features/issues/"],
+    ]);
+    if (location.pathname.startsWith(projectRoot)) {
+      const route = location.pathname.slice(projectRoot.length).replace(/\/(?:index\.html)?$/, "");
+      const guide = retired.get(route);
+      if (guide) location.replace(projectRoot + guide);
+    }
+  </script>
+  {% endif %}
 </head>
 <body class="site-error" data-md-color-scheme="default">
   {% set active = "" %}

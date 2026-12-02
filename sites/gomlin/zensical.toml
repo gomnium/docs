@@ -15,19 +15,6 @@ nav = [
   ] },
   { "Reference" = ["reference/index.md", "reference/configuration.md", "reference/api.md"] },
   { "Development" = ["development/testing.md"] },
-  { "Decisions" = [
-    "decisions/index.md",
-    { "Runtime" = ["decisions/runtime/0001-server-api.md", "decisions/runtime/0006-acp-workspaces.md", "decisions/runtime/0009-developer-access.md", "decisions/runtime/0007-manual-workers-and-skills.md"] },
-    { "Providers" = ["decisions/providers/0002-provider-contract.md", "decisions/providers/0012-forge-accounts.md"] },
-    { "Workflow" = [
-      "decisions/workflow/0003-provider-drafts.md",
-      "decisions/workflow/0004-policy-and-verification.md",
-      "decisions/workflow/0005-capacity-and-recovery.md",
-      "decisions/workflow/0008-interrupted-turns.md",
-      "decisions/workflow/0010-external-outcomes.md",
-      "decisions/workflow/0011-review-checkpoints.md",
-    ] },
-  ] },
 ]
 
 [project.theme]

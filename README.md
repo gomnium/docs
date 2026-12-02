@@ -1,8 +1,21 @@
 # Gomnium documentation
 
-[Open the documentation](https://www.gomnium.dev/) · [Contributor development setup](sites/gomnium/docs/contributing/development-setup.md)
+[Open the documentation](https://www.gomnium.dev/) · [Contributor development setup](docs/public/contributing/development-setup.md)
 
 The guides and module READMEs live with their projects. This repository owns the Zensical configuration, templates, landing-page artwork, build, and GitHub Pages deployment.
+
+## What belongs on the site
+
+| Source in the owning repository | Purpose |
+| --- | --- |
+| `docs/public/` | User and contributor guides, reference pages and their assets. The publisher places their contents at the existing project URLs. |
+| `docs/internal/` | Maintainer and agent knowledge. Keep architectural decisions in `adr/`, business requirements in `brd/` and lasting review records in `reviews/`. These files stay on GitHub and the publisher skips them. |
+| `AGENTS.md` | Repository-specific instructions for agents, with links to the relevant internal material. |
+| Source-adjacent READMEs | Framework publishes the module and provider READMEs linked from its public module index. Vue and Monitor use their root README as the public reference. |
+
+Add a directory when it has material. Keep public guides self-contained and use GitHub links when a reader needs the underlying record. Both public and internal source directories are readable in a public GitHub repository.
+
+The central contributor guide under this repository's `docs/public/` appears in the Framework guide. A project's `sites/<project>/` overlay supplies its landing template data and artwork. See the [publisher maintenance notes](docs/internal/README.md) for staging and rollout details.
 
 ## Build locally
 
