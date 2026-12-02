@@ -344,9 +344,9 @@ body:has(.site-hero) .md-main__inner { display:block; width:100%; max-width:none
   .site-hero[data-project="plugins"] { align-content:start; padding-bottom:max(42svh,200px); }
   .site-hero[data-project="plugins"] .hero-layout { grid-template-columns:1fr; }
   .site-hero[data-project="plugins"]::before {
-    background-image:linear-gradient(to bottom,var(--hero-surface) 24%,transparent 80%),var(--hero-image);
-    background-size:100% 100%,max(100%,560px) auto;
-    background-repeat:no-repeat; background-position:center,right bottom;
+    inset:auto 0 0; height:clamp(280px,52svh,60vw + 100px);
+    background-image:linear-gradient(to bottom,var(--hero-surface),transparent 30%),var(--hero-image);
+    background-size:cover; background-repeat:no-repeat; background-position:right bottom;
   }
 }
 .site-error main { width:min(90%,690px); margin:10vh auto; padding:clamp(24px,6vw,64px); border:1px solid var(--md-default-fg-color--lightest); border-radius:16px; }
