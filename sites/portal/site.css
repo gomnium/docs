@@ -199,10 +199,6 @@ header.site-header[data-landing] {
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
-[data-md-color-scheme="slate"] header.site-header[data-landing="gomlin"] {
-  --hero-ink: var(--site-cream);
-  --hero-tint: #082c35;
-}
 header.site-header[data-landing]:not(.is-scrolled) {
   color: var(--hero-ink);
   background: color-mix(in srgb, var(--hero-tint) 48%, transparent);
@@ -246,6 +242,9 @@ header.site-header[data-landing] {
 .skip { position:absolute; top:-80px; left:12px; z-index:25; background:var(--md-default-bg-color); padding:8px; }
 .skip:focus { top:8px; }
 .site-section[id] { scroll-margin-block-start: var(--site-header-height); }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.site-hero[data-project="organization"]) { scroll-behavior:smooth; }
+}
 body:has(.site-hero) .md-main__inner { display:block; width:100%; max-width:none; margin:0; }
 
 .site-hero {
@@ -267,10 +266,7 @@ body:has(.site-hero) .md-main__inner { display:block; width:100%; max-width:none
 .site-hero[data-project="skeleton"] { --hero-image:url(../skeleton/assets/images/panels-day.jpg); }
 [data-md-color-scheme="slate"] .site-hero[data-project="skeleton"] { --hero-image:url(../skeleton/assets/images/panels-night.jpg); }
 .site-hero[data-project="gomlin"] { --hero-image:url(../gomlin/assets/landing/horizon-day.jpg); }
-[data-md-color-scheme="slate"] .site-hero[data-project="gomlin"] {
-  --hero-image:url(../gomlin/assets/landing/horizon-night.jpg);
-  --hero-surface:#03353c; --hero-ink:var(--site-cream);
-}
+[data-md-color-scheme="slate"] .site-hero[data-project="gomlin"] { --hero-image:url(../gomlin/assets/landing/horizon-night.jpg); }
 .site-hero[data-project="gomnium"] { --hero-image:url(../gomnium/assets/landing/day.jpg); }
 .site-hero[data-project="plugins"] { --hero-image:url(cables-day.jpg); }
 [data-md-color-scheme="slate"] .site-hero[data-project="gomnium"] { --hero-image:url(../gomnium/assets/landing/night.jpg); }
@@ -389,10 +385,6 @@ body[data-md-color-scheme="default"] .site-hero[data-project="organization"] {
 body[data-md-color-scheme="default"] .terminal-glass { background:transparent; }
 .terminal-machine:focus-visible + .terminal-glass { outline:3px solid #a0e7ff; }
 .terminal-feed { display:block; height:100%; overflow:hidden; white-space:pre-wrap; overflow-wrap:anywhere; }
-.hero-actions .terminal-open {
-  min-height:44px; padding:9px 18px; border:1px solid var(--hero-accent); border-radius:5px;
-  color:var(--hero-ink); background:transparent; font:inherit; font-weight:650; cursor:pointer;
-}
 .terminal-console {
   box-sizing:border-box; width:min(92vw,620px); margin:auto; padding:18px;
   border:1px solid #526e77; border-radius:8px; background:#092833; color:#b4e9fa;
@@ -435,6 +427,13 @@ body[data-md-color-scheme="default"] .terminal-glass { background:transparent; }
   display:block; height:min(50svh,440px); max-width:100%; width:auto;
   background:#071d25; border:1px solid #47707a; image-rendering:pixelated;
 }
+.blocks-board { position:relative; max-width:100%; }
+.blocks-game-over {
+  position:absolute; inset:50% 0 auto; transform:translateY(-50%);
+  padding:.55em .35em; background:#ffae59; color:#24180d;
+  text-align:center; font-size:.88em; pointer-events:none;
+}
+.blocks-game-over strong { display:block; }
 .terminal-game :focus-visible { outline:2px solid #a0e7ff; outline-offset:2px; }
 .game-tools { flex:1 1 190px; }
 .game-tools output { font-weight:700; }

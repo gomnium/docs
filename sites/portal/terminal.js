@@ -1,7 +1,6 @@
-import { createTetris } from "./tetris.js";
+import { createBlocks } from "./blocks.js";
 
 const art = document.querySelector(".terminal-stage");
-const hero = art.closest(".site-hero");
 const commands = JSON.parse(art.querySelector("script").textContent).commands;
 const history = art.querySelector(".terminal-history");
 const help = art.querySelector(".terminal-help");
@@ -13,12 +12,12 @@ const feed = art.querySelector(".terminal-feed");
 const panel = art.querySelector(".terminal-game");
 const form = art.querySelector(".terminal-prompt");
 const mode = art.querySelector(".terminal-mode");
-const game = createTetris(panel, exitGame);
+const game = createBlocks(panel, exitGame);
 
 function showGame(active) {
   help.hidden = true;
   form.hidden = history.hidden = replay.hidden = active;
-  mode.textContent = active ? "Tetris" : "Terminal";
+  mode.textContent = active ? "Gomnium Blocks" : "Gomnium / Terminal";
 }
 
 function exitGame() {
@@ -40,7 +39,6 @@ function openTerminal(event) {
   prompt.focus();
 }
 machine.addEventListener("click", openTerminal);
-hero.querySelector(".terminal-open").addEventListener("click", openTerminal);
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let timer;
 let blameTimer;
@@ -102,7 +100,7 @@ form.addEventListener("submit", event => {
     history.hidden = true;
     help.hidden = false;
     help.scrollTop = 0;
-    mode.textContent = "Commands";
+    mode.textContent = "Gomnium / Commands";
     prompt.focus();
     return;
   }
@@ -114,7 +112,7 @@ form.addEventListener("submit", event => {
     }, 1000);
     return;
   }
-  if (command === "tetris") {
+  if (command === "t" || command === "blocks") {
     showGame(true);
     game.start();
     return;

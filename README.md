@@ -34,4 +34,4 @@ The organization homepage lists project documentation followed by the milestones
 | Framework, Skeleton and Gomlin copy | Project settings and landing front matter in `sites/<project>/` |
 | Organization milestones | `roadmap.json` |
 
-Select **Try the terminal** on the organization homepage to open the illustrated terminal. Edit `terminal.json` to change the demo commands and sample responses. Both playback and typed commands use those entries. The demo runs in the browser and supports `help`, `clear`, and `replay`.
+Select the illustrated computer on the organization homepage to open the terminal. Edit `terminal.json` to change the demo commands and sample responses. Both playback and typed commands use those entries. The demo runs in the browser and supports `help`, `clear`, and `replay`.

@@ -81,10 +81,11 @@ class Game {
   }
 }
 
-export function createTetris(panel, onExit) {
+export function createBlocks(panel, onExit) {
   const canvas = panel.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const status = panel.querySelector("output");
+  const banner = panel.querySelector(".blocks-game-over");
   const toggle = panel.querySelector('[data-action="pause"]');
   let game;
   let paused;
@@ -102,7 +103,8 @@ export function createTetris(panel, onExit) {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     game.board.forEach((row, y) => row.forEach((color, x) => { if (color) tile(x, y, color); }));
     if (!game.over) for (const [x, y] of cells(game.piece)) tile(x, y, game.piece.type + 1);
-    const message = (game.over ? "Game over · " : paused ? "Paused · " : "") +
+    banner.hidden = !game.over;
+    const message = (paused ? "Paused · " : "") +
       "Score " + game.score + " · Lines " + game.lines;
     if (status.textContent !== message) status.textContent = message;
     toggle.textContent = game.over ? "Play again" : paused ? "Resume" : "Pause";
