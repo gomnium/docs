@@ -6,8 +6,9 @@
     <a class="site-brand" href="{{ root }}" aria-label="Gomnium home">{% include "partials/logo.html" %}Gomnium</a>
   </div>
   <nav class="site-projects" aria-label="Projects">
-    {% for slug, title in [('gomnium','Framework'), ('skeleton','Skeleton'), ('gomlin','Gomlin'), ('plugins','Plugins')] %}
-      <a href="{{ root }}{{ slug }}/"{% if active == slug %} aria-current="location"{% endif %}>{{ title }}</a>
+    {% from "partials/projects.html" import projects %}
+    {% for project in projects %}
+      <a href="{{ root }}{{ project.url }}"{% if project.url == active ~ '/' %} aria-current="location"{% endif %}>{{ project.title }}</a>
     {% endfor %}
   </nav>
   <div class="site-tools">
