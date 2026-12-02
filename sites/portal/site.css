@@ -287,7 +287,7 @@ body:has(.site-hero) .md-main__inner { display:block; width:100%; max-width:none
 .hero-detail, .hero-footnote { margin:12px 0 0; }
 .hero-footnote { display:inline-block; font-size:14px; color:inherit; }
 .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 6px; }
-.hero-actions a, .hero-actions .landing-demo {
+.hero-actions > a, .hero-actions .landing-demo, .landing-downloads summary {
   display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:9px 18px;
   border:1px solid var(--hero-accent); border-radius:5px; font-weight:650; text-decoration:none;
 }
@@ -296,7 +296,28 @@ body:has(.site-hero) .md-main__inner { display:block; width:100%; max-width:none
 .hero-actions .landing-demo { background:transparent; color:inherit; font-family:inherit; cursor:pointer; }
 .landing-demo span { display:inline-flex; }
 .landing-demo svg { width:23px; height:23px; fill:currentColor; }
-.hero-actions :is(a, button):hover { text-decoration:underline; text-underline-offset:3px; }
+.hero-actions :is(a, button, summary):hover { text-decoration:underline; text-underline-offset:3px; }
+.landing-downloads { position:relative; }
+.landing-downloads summary { cursor:pointer; color:var(--hero-ink); }
+.landing-downloads summary::-webkit-details-marker { display:none; }
+.landing-downloads[open] summary span { transform:rotate(180deg); }
+.download-panel {
+  position:absolute; z-index:3; inset-block-start:calc(100% + 4px); inset-inline-start:0;
+  width:230px; max-width:100vw; padding:8px;
+  border:1px solid var(--md-default-fg-color--lighter); border-radius:6px;
+  background:var(--md-default-bg-color); color:var(--md-default-fg-color);
+}
+.download-panel p { margin:2px 8px 6px; font-size:14px; color:var(--md-default-fg-color--light); }
+.download-panel ul { list-style:none; margin:0; padding:0; }
+.download-panel a { display:block; padding:6px 8px; border-radius:3px; color:inherit; font-weight:650; text-decoration:none; }
+.download-panel small { display:block; color:var(--md-default-fg-color--light); font-size:13px; font-weight:400; }
+.download-panel a:is(:hover, :focus-visible) { background:var(--md-code-bg-color); }
+.landing-downloads :is(summary, a):focus-visible { outline:2px solid var(--site-accent); outline-offset:2px; }
+@media (max-width:760px) {
+  .hero-actions:has(.landing-downloads) { position:relative; }
+  .landing-downloads { position:static; }
+  .download-panel { max-width:100%; }
+}
 .landing-copy {
   display:grid; margin:16px 0 0; padding-inline-start:10px; border-inline-start:2px solid currentColor;
   color:var(--hero-accent); font:14px/1.5 ui-monospace,monospace;
