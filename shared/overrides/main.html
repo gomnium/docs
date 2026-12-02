@@ -6,7 +6,7 @@
 {% block header %}
   {% set root = config.extra.org_root %}
   {% set active = "plugins" if page and page.url == "plugin-monitor/" else config.extra.project_slug %}
-  {% set guide = page and not page.is_homepage %}
+  {% set guide = page and page.meta.template != "product.html" %}
   {% include "partials/site-header.html" %}
 {% endblock %}
 {% block content %}

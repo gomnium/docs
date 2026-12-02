@@ -3,8 +3,7 @@
 <main class="plugin-page" id="projects">
   <h1>Plugins</h1>
   <p>Add tools to your Gomnium application.</p>
-  <h2>Monitor</h2>
-  <p>Inspect database connections, cache activity, and scheduled jobs.</p>
-  <a href="{{ root }}gomnium/plugin-monitor/">Read the Monitor guide →</a>
 </main>
+{% set topics = [{"title": "Monitor", "url": root ~ "gomnium/plugin-monitor/", "description": "Inspect database connections, cache activity, and scheduled jobs."}] %}
+{% include "partials/topics.html" %}
 {% endblock %}

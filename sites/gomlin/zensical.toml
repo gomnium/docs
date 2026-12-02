@@ -69,7 +69,6 @@ header_terminal = true
 guide = "guide/"
 guide_label = "Read the docs"
 docs_heading = "Documentation"
-roadmap_file = "docs/roadmap.json"
 commit_path = "commit/"
 topics = [
   { title = "Getting started", url = "getting-started/", description = "Install the server, connect your terminal, and enroll your first repository." },

@@ -23,11 +23,6 @@
       </details>
     {% endif %}
   </section>
-  <section class="landing-docs" aria-labelledby="docs-title">
-    <h2 id="docs-title">Documentation</h2>
-    <ul>{% for topic in landing.topics %}
-      <li><a href="{{ topic.url | url }}">{{ topic.title }} →</a><p>{{ topic.description }}</p></li>
-    {% endfor %}</ul>
-  </section>
-
+  {% set topics = landing.topics %}
+  {% include "partials/topics.html" %}
 {% endblock %}

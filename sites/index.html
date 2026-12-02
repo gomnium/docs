@@ -28,15 +28,31 @@
         <a class="explore" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a>
       </div>
     </section>
-    <section id="projects"><h2 class="section-title">Documentation</h2><div class="catalog">
-      <a href="gomnium/"><h2>Framework</h2><p>Build a Go service with modules for routing, storage, and scheduling.</p></a>
-      <a href="skeleton/"><h2>Skeleton</h2><p>Run a working Go and Vue app locally, then make it yours.</p></a>
-      <a href="gomlin/"><h2>Gomlin</h2><p>Plan, implement, and review issues with the coding agents you choose.</p></a>
-      <a href="plugins/"><h2>Plugins</h2><p>Use Monitor to inspect database connections, cache activity, and jobs.</p></a>
-    </div></section>
-    {% if milestones %}<section class="org-roadmap"><h2 class="section-title">Roadmap</h2>
-      <ol>{% for item in milestones %}<li><small>{{ item.label }}</small><h3>{{ item.title }}</h3><p>{{ item.description }}</p></li>{% endfor %}</ol>
-    </section>{% endif %}
+    {% set section_id = "projects" %}
+{% set topics = [
+  {
+    "url": "gomnium/",
+    "title": "Framework",
+    "description": "Build a Go service with modules for routing, storage, and scheduling."
+  },
+  {
+    "url": "skeleton/",
+    "title": "Skeleton",
+    "description": "Run a working Go and Vue app locally, then make it yours."
+  },
+  {
+    "url": "gomlin/",
+    "title": "Gomlin",
+    "description": "Plan, implement, and review issues with the coding agents you choose."
+  },
+  {
+    "url": "plugins/",
+    "title": "Plugins",
+    "description": "Use Monitor to inspect database connections, cache activity, and jobs."
+  }
+] %}
+{% include "partials/topics.html" %}
+    {% if milestones %}{% include "partials/roadmap.html" %}{% endif %}
   </main>{% endblock %}
 
 </body>

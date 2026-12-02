@@ -1,6 +1,7 @@
 """Assemble the public project guides and render one GitHub Pages artifact."""
 import argparse
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from html import unescape
 import json
 import os
 from pathlib import Path
@@ -10,10 +11,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
 from urllib.parse import urlsplit
 
-from roadmap import roadmap_config
+from roadmap import read_milestones
 
 ROOT = Path(__file__).resolve().parent
 PROJECTS = ("Gomnium", "Gomlin", "Skeleton", "Vue", "plugin-monitor")
@@ -78,9 +78,6 @@ def build_project(name, sources, stage, base_url):
     content = config.read_text().replace("[project]\n", f'[project]\nsite_url = {json.dumps(base_url + slug + "/")}\n', 1)
     org_root = json.dumps(urlsplit(base_url).path or "/")
     content = content.replace("[project.extra]", f'[project.extra]\norg_root = {org_root}\nproject_slug = "{slug}"', 1)
-    landing = tomllib.loads(content)["project"]["extra"]["landing"]
-    if path := landing.get("roadmap_file"):
-        content += roadmap_config(stage / path)
     version = "main." + sha[:8]
     content += f'\n[project.extra.build]\nversion = "{version}"\nsha = "{sha}"\nshort_sha = "{sha[:8]}"\n'
     config.write_text(content)
@@ -115,15 +112,23 @@ def main():
         shutil.copytree(ROOT / "sites/portal", output / "portal")
         templates = Environment(loader=FileSystemLoader([ROOT / "sites", ROOT / "shared/overrides"]),
                                 autoescape=select_autoescape(["html"]))
-        roadmap = json.loads((ROOT / "roadmap.json").read_text())
+        roadmap = read_milestones(ROOT / "roadmap.json")
         for slug, template, title in [("", "index.html", "Gomnium · Projects and documentation"),
                                       ("plugins", "plugins.html", "Plugins · Gomnium")]:
             directory = output / slug
             directory.mkdir(exist_ok=True)
             html = templates.get_template(template).render(root=urlsplit(base_url).path, base_url=base_url,
                 active=slug, canonical=base_url + (slug + "/" if slug else ""), title=title,
-                milestones=[m for m in roadmap["milestones"] if not m.get("done")] if roadmap["enabled"] else [])
+                milestones=roadmap)
             (directory / "index.html").write_text(html, encoding="utf-8")
+        # Reuse the generated Zensical section indexes across the whole site.
+        search = [["Gomnium", "", "Projects and documentation", "Organization"],
+                  ["Plugins", "plugins/", "Monitor and extensions", "Organization"]]
+        for project, name in [("gomnium", "Framework"), ("gomlin", "Gomlin"), ("skeleton", "Skeleton")]:
+            for item in json.loads((output / project / "search.json").read_text())["items"]:
+                plain = unescape(re.sub(r"<[^>]*>", " ", item["text"]))
+                search.append([unescape(item["title"]), project + "/" + item["location"], plain, name])
+        (output / "portal/search.json").write_text(json.dumps(search, ensure_ascii=False))
         shutil.copyfile(output / "gomnium/404.html", output / "404.html")
         shutil.rmtree(ROOT / "site", ignore_errors=True)
         shutil.copytree(output, ROOT / "site")

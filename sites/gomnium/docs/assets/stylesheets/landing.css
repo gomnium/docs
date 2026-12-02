@@ -15,7 +15,7 @@ body[data-md-color-scheme="slate"] {
   --accent: #83f5d8;
   --on-accent: #032c31;
 }
-.license:hover, .landing-docs a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.license:hover { text-decoration: underline; text-underline-offset: .18em; }
 .md-main__inner.md-grid { display: block; width: 100%; max-width: none; margin: 0; }
 .landing {
   --art: url("../landing/day.jpg");
@@ -45,12 +45,12 @@ body[data-md-color-scheme="slate"] {
 .actions a:first-child { background: var(--accent); color: var(--on-accent); }
 .actions a:hover { box-shadow: 0 2px 0 var(--accent); }
 .license { display: inline-block; font-size: .78rem; }
-.landing-docs { background: var(--grain), var(--md-default-bg-color); padding: 2.8rem var(--margin) 3.4rem; color: var(--md-default-fg-color); }
-.landing-docs h2 { margin: 0 0 1.2rem; font-size: 1.65rem; }
-.landing-docs ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; list-style: none; margin: 0; padding: 0; }
-.landing-docs li { border-top: 1px solid var(--md-default-fg-color--lighter); padding-top: .75rem; }
-.landing-docs a { font-size: .96rem; font-weight: 650; }
-.landing-docs p { margin: .4rem 0; font-size: .82rem; line-height: 1.5; }
+
+
+
+
+
+
 @media (max-aspect-ratio: 6/5), (max-width: 720px) {
   .landing {
     align-items: end;
@@ -72,9 +72,9 @@ body[data-md-color-scheme="slate"] {
   .landing .description { max-width: 39ch; margin: .8rem 0 .6rem; }
   .actions { margin: .85rem 0 .6rem; }
   .actions a { padding-inline: .85rem; }
-  .landing-docs ul { grid-template-columns: 1fr; gap: 1rem; }
+
 }
-.landing, .landing-docs { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.landing { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 
 .landing { position: relative; }
 .landing-version {
@@ -110,12 +110,7 @@ body[data-md-color-scheme="slate"] {
   body {
     --landing-gutter: calc(max(0px, (100% - 1440px) / 2) + clamp(1rem, 4vw, 64px));
   }
-  .landing-docs, body .landing-roadmap {
-    width: 100%;
-    max-width: 1440px;
-    margin-inline: auto;
-    padding-inline: clamp(1rem, 4vw, 64px);
-  }
+
   .landing {
     isolation: isolate;
     background-image: var(--grain);

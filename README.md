@@ -20,4 +20,4 @@ Open http://localhost:8000/. The build fetches the public default branches of Go
 
 Edit each landing page in `sites/<project>/`. The Documentation workflow deploys on changes to this repository, refreshes project content hourly and accepts manual runs. Pull requests build and validate the site.
 
-The organization homepage lists project documentation followed by the milestones in [roadmap.json](roadmap.json). Add a milestone with a label, title and description. Set `done` to true to hide it. All pages use the header in `shared/overrides/partials/site-header.html` and the palette in `sites/portal/site.css`.
+The organization homepage lists project documentation followed by the milestones in [roadmap.json](roadmap.json). Add a title, description and either a label such as `Proposed` or an ISO date such as `2027-01-15`. Dated milestones appear first, in chronological order. Set `done` to true to hide it. All pages use the header in `shared/overrides/partials/site-header.html` and the palette in `sites/portal/site.css`.
