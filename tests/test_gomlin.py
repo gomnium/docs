@@ -80,6 +80,8 @@ class DocumentationSite(unittest.TestCase):
         self.assertIn(f'href="https://github.com/gomnium/gomlin/commit/{sha}"', html)
 
     def test_each_topic_links_to_its_own_source(self):
+        project = tomllib.loads(Path("zensical.toml").read_text())["project"]
+        edit_base = project["repo_url"] + "/" + project["edit_uri"]
         for source in Path("docs").rglob("*.md"):
             if source == Path("docs/index.md"):
                 continue
@@ -88,4 +90,4 @@ class DocumentationSite(unittest.TestCase):
                 path = relative.parent if source.stem == "index" else relative.with_suffix("")
                 page = Page(Path("site") / path / "index.html")
                 edits = [a["href"] for a in page.links if a.get("rel") == "edit"]
-                self.assertEqual(edits, [f"https://github.com/gomnium/gomlin/edit/main/{source}"])
+                self.assertEqual(edits, [edit_base + relative.as_posix()])
