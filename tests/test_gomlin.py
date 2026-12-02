@@ -15,17 +15,36 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.links = []
+        self.download_links = []
+        self.in_downloads = False
+        self.download_label = None
         self.dates = []
         self.articles = 0
         self.feed(path.read_text())
 
     def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
         if tag == "a":
-            self.links.append(dict(attrs))
+            self.links.append(attrs)
+            if self.in_downloads:
+                self.download_label = []
+                self.download_links.append((self.download_label, attrs["href"]))
+        elif tag == "details":
+            self.in_downloads = "landing-downloads" in attrs.get("class", "").split()
         elif tag == "time":
-            self.dates.append(dict(attrs).get("datetime"))
+            self.dates.append(attrs.get("datetime"))
         elif tag == "article":
             self.articles += 1
+
+    def handle_data(self, text):
+        if self.download_label is not None and text.strip():
+            self.download_label.append(text.strip())
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.download_label = None
+        elif tag == "details":
+            self.in_downloads = False
 
 
 class DocumentationSite(unittest.TestCase):
@@ -47,6 +66,27 @@ class DocumentationSite(unittest.TestCase):
         repository = [a["href"] for a in page.links if a.get("class") == "landing-repo"]
         self.assertEqual(repository, ["https://github.com/gomnium/gomlin"])
         self.assertEqual(page.dates, [])
+
+    def test_download_follows_documentation_and_repository(self):
+        html = Path("site/index.html").read_text()
+        guide = html.index('class="landing-guide"')
+        repo = html.index('class="landing-repo"')
+        download = html.index('<details class="landing-downloads">')
+        self.assertIn("Read the docs", html[guide:repo])
+        self.assertIn("GitHub", html[repo:download])
+        disclosure = html[download:html.index("</details>", download)]
+        self.assertIn("<summary>Download", disclosure)
+        self.assertIn("Client and server", disclosure)
+
+    def test_download_offers_each_build_for_its_platform(self):
+        page = Page(Path("site/index.html"))
+        base = "https://github.com/gomnium/Gomlin/releases/latest/download/"
+        self.assertEqual([(" ".join(label), href) for label, href in page.download_links], [
+            ("Windows x64", base + "gomlin-windows-amd64.zip"),
+            ("macOS Apple silicon", base + "gomlin-darwin-arm64.tar.gz"),
+            ("macOS Intel", base + "gomlin-darwin-amd64.tar.gz"),
+            ("Linux x64", base + "gomlin-linux-amd64.tar.gz"),
+        ])
 
     def test_roadmap_sorts_dates_and_preserves_ties(self):
         rows = [

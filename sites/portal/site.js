@@ -50,6 +50,23 @@
   window.addEventListener("pageshow", restore);
   restore();
 
+  const downloads = document.querySelector(".landing-downloads");
+  if (downloads) {
+    downloads.addEventListener("keydown", event => {
+      if (event.key === "Escape" && downloads.open) {
+        event.preventDefault();
+        downloads.open = false;
+        downloads.querySelector("summary").focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (!downloads.contains(event.target)) downloads.open = false;
+    });
+    downloads.addEventListener("focusout", event => {
+      if (event.relatedTarget && !downloads.contains(event.relatedTarget)) downloads.open = false;
+    });
+  }
+
   const demo = document.querySelector("#skeleton-demo");
   if (demo) {
     const status = demo.querySelector('[role="status"]');
