@@ -284,13 +284,16 @@ body:has(.site-hero) .md-main__inner { display:block; width:100%; max-width:none
 .hero-detail, .hero-footnote { margin:12px 0 0; }
 .hero-footnote { display:inline-block; font-size:14px; color:inherit; }
 .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 6px; }
-.hero-actions a {
+.hero-actions a, .hero-actions .landing-demo {
   display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:9px 18px;
   border:1px solid var(--hero-accent); border-radius:5px; font-weight:650; text-decoration:none;
 }
 .hero-actions .landing-guide { background:var(--hero-accent); color:var(--hero-on-accent); }
 .hero-actions .landing-repo { color:var(--hero-ink); }
-.hero-actions a:hover { text-decoration:underline; text-underline-offset:3px; }
+.hero-actions .landing-demo { background:transparent; color:inherit; font-family:inherit; cursor:pointer; }
+.landing-demo span { display:inline-flex; }
+.landing-demo svg { width:23px; height:23px; fill:currentColor; }
+.hero-actions :is(a, button):hover { text-decoration:underline; text-underline-offset:3px; }
 .landing-copy {
   display:grid; margin:16px 0 0; padding-inline-start:10px; border-inline-start:2px solid currentColor;
   color:var(--hero-accent); font:14px/1.5 ui-monospace,monospace;
@@ -450,3 +453,19 @@ body[data-md-color-scheme="default"] .terminal-glass { background:transparent; }
   .terminal-art { left:auto; right:0; transform:translateY(-50%); }
   .terminal-stage::after { background:linear-gradient(var(--hero-surface),transparent 27%); }
 }
+
+.portal-footer {
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  padding: 14px clamp(20px,4vw,64px);
+  text-align: end;
+  font: 13px/1.5 system-ui,sans-serif;
+}
+.portal-footer a { color: inherit; }
+#skeleton-demo p { margin: 1em 0; }
+#skeleton-demo pre {
+  padding: 12px; background: #051d25; color: #b4e9fa;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+#skeleton-demo code { font: inherit; }
+#skeleton-demo a, #skeleton-demo .demo-copy { color: #a0e7dc; text-decoration: underline; }
+#skeleton-demo .demo-copy { cursor: pointer; font: inherit; }
