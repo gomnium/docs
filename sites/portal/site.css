@@ -1,10 +1,10 @@
 body[data-md-color-scheme] {
   --site-header-height: 64px;
   --site-cream: #fff1d4;
-  --md-default-bg-color: #fcfaf6;
+  --md-default-bg-color: #f6eddd;
   --md-default-fg-color: #12343c;
   --md-default-fg-color--light: #425c60;
-  --md-code-bg-color: #eee9de;
+  --md-code-bg-color: #e9ddc9;
   --md-code-fg-color: #193d44;
   --site-accent: #06676c;
   --site-on-accent: #ffffff;
@@ -355,7 +355,6 @@ body:has(.site-hero) .md-main__inner { display:block; width:100%; max-width:none
 
 /* Keep the CLI and the painted CRT in a single image coordinate system. */
 body[data-md-color-scheme="default"] .site-hero[data-project="organization"] {
-  --hero-surface:#f6eddd;
   --terminal-paper:#fff6e9;
 }
 .site-hero[data-project="organization"]::before { display:none; }
