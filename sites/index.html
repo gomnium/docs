@@ -3,119 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gomnium · Projects and documentation</title>
+  <title>{{ title }}</title>
   <meta name="description" content="Explore the Gomnium Go framework, Skeleton starter app, Gomlin agent workflows and plugins.">
-  <link rel="canonical" href="{{ base_url }}">
-  <link rel="icon" href="gomnium/assets/favicon.svg">
-  <link rel="stylesheet" href="portal/home.css">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="icon" href="{{ root }}gomnium/assets/favicon.svg">
+  <link rel="stylesheet" href="{{ root }}portal/site.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gomnium">
+  <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="A modular Go framework, a starter app and agent workflows for building software.">
-  <meta property="og:url" content="{{ base_url }}">
-  <meta property="og:image" content="{{ base_url }}portal/workbench-day.jpg">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ base_url }}portal/{{ "cables-day.jpg" if active else "workbench-day.jpg" }}">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1536">
-  <meta property="og:image:height" content="1024">
+  <meta property="og:image:width" content="{{ 1254 if active else 1536 }}">
+  <meta property="og:image:height" content="{{ 627 if active else 1024 }}">
 </head>
-<body>
+<body class="org-home" data-md-color-scheme="default">
   <a class="skip" href="#projects">Skip to projects</a>
-  <header class="masthead">
-    <div class="wrap bar">
-      <a class="brand" href="./"><img src="gomnium/assets/favicon.svg" alt="" width="31" height="32">Gomnium</a>
-      <nav aria-label="Community">
-        <button class="site-icon site-theme" type="button" aria-label="Switch theme" title="Switch theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <g data-mode="system"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></g>
-            <g data-mode="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-            <path data-mode="dark" d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/>
-          </svg>
-        </button>
-        <a href="gomnium/contributing/development-setup/">Contribute</a><a href="https://github.com/gomnium">GitHub ↗</a></nav>
-    </div>
-  </header>
+  {% include "partials/site-header.html" %}
   <main>
-    <div class="hero">
-      <div class="wrap hero-inner">
-        <div class="terminal-stage">
-          <div class="terminal-art">
-            <button class="terminal-glass" type="button" aria-label="Open workbench terminal" aria-haspopup="dialog">
-              <span class="terminal-feed" aria-hidden="true"></span>
-            </button>
-          </div>
-          <dialog class="terminal-console" aria-label="Gomnium terminal demo">
-            <div class="terminal-controls">
-              <strong>Gomnium / Demo</strong>
-              <button type="button" class="terminal-replay">Replay</button>
-              <form method="dialog"><button>Close</button></form>
-            </div>
-            <pre class="terminal-history" role="log" aria-live="polite" tabindex="0"></pre>
-            <form class="terminal-prompt">
-              <label>$ <input aria-label="Demo command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Type help"></label>
-            </form>
-          </dialog>
-          <script type="application/json">{{ terminal | tojson }}</script>
-        </div>
-        <div class="intro">
-          <h1>Gomnium</h1>
-          <p>Build Go applications and guide coding agents from issue to review.</p>
-          <div class="hero-actions">
-            <a href="#projects">Explore the projects →</a>
-            <button type="button" class="terminal-open" aria-haspopup="dialog">Try the terminal</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="wrap directory" id="projects">
-      <nav class="selector" aria-label="Choose a project">
-        <h2>Explore projects</h2>
-        <div class="choices">
-          <a href="#framework">Framework</a>
-          <a href="#skeleton">Skeleton</a>
-          <a href="#gomlin">Gomlin</a>
-          <a href="#plugins">Plugins</a>
-        </div>
-      </nav>
-      <div class="guides">
-        <section id="framework" tabindex="-1">
-          <h2>Framework</h2>
-          <p>Build a Go service from modules for routing, storage, caching and scheduling.</p>
-          <ul>
-            <li><a href="gomnium/">Framework overview</a></li>
-            <li><a href="gomnium/getting-started/">Run your first Go example</a></li>
-            <li><a href="gomnium/modules/">Module reference</a></li>
-            <li><a href="gomnium/vue/">Vue component library</a></li>
-          </ul>
-        </section>
-        <section id="skeleton" tabindex="-1">
-          <h2>Skeleton</h2>
-          <p>Start with a working application that connects a Go backend to a Vue interface.</p>
-          <ul>
-            <li><a href="skeleton/">Skeleton overview</a></li>
-            <li><a href="skeleton/getting-started/">Run Skeleton with Docker</a></li>
-            <li><a href="skeleton/architecture/">Application architecture</a></li>
-          </ul>
-        </section>
-        <section id="gomlin" tabindex="-1">
-          <h2>Gomlin</h2>
-          <p>Take an issue from planning through implementation and review with coding agents.</p>
-          <ul>
-            <li><a href="gomlin/">Gomlin overview</a></li>
-            <li><a href="gomlin/getting-started/">Connect your first repository</a></li>
-            <li><a href="gomlin/features/issues/">Follow an issue through review</a></li>
-            <li><a href="gomlin/reference/">CLI and API reference</a></li>
-          </ul>
-        </section>
-        <section id="plugins" tabindex="-1">
-          <h2>Plugins</h2>
-          <p>Add tools to your application. Monitor shows database connections, cache activity and scheduled jobs.</p>
-          <ul>
-            <li><a href="gomnium/plugin-monitor/">Monitor plugin guide</a></li>
-            <li><a href="https://github.com/gomnium/plugin-monitor">Monitor source on GitHub</a></li>
-          </ul>
-        </section>
-      </div>
-    </div>
+    {% set project = active or "organization" %}
+    {% set section_id = "projects" %}
+    {% if active == "plugins" %}
+      {% set headline = ["Plugins"] %}
+      {% set description = "Extend your Gomnium application with plugins for the tools you use." %}
+      {% set guide_label = "Explore Monitor" %}
+      {% set guide_url = root ~ "gomnium/plugin-monitor/" %}
+      {% set topics = [{"title": "Monitor", "url": guide_url, "description": "Inspect database connections, cache activity, and scheduled jobs."}] %}
+    {% else %}
+      {% set headline = ["Gomnium"] %}
+      {% set description = "Build Go applications and guide coding agents from issue to review." %}
+      {% set guide_label = "Explore the projects" %}
+      {% set guide_url = "#projects" %}
+      {% set topics = [
+  {
+    "url": "gomnium/",
+    "title": "Framework",
+    "description": "Build a Go service with modules for routing, storage, and scheduling."
+  },
+  {
+    "url": "skeleton/",
+    "title": "Skeleton",
+    "description": "Run a working Go and Vue app locally, then make it yours."
+  },
+  {
+    "url": "gomlin/",
+    "title": "Gomlin",
+    "description": "Plan, implement, and review issues with the coding agents you choose."
+  },
+  {
+    "url": "plugins/",
+    "title": "Plugins",
+    "description": "Use Monitor to inspect database connections, cache activity, and jobs."
+  }
+] %}
+    {% endif %}
+    {% set terminal_demo = not active %}
+    {% include "partials/hero.html" %}
+    {% include "partials/topics.html" %}
+    {% if not active and milestones %}{% include "partials/roadmap.html" %}{% endif %}
   </main>
-  <script src="portal/home.js"></script>
+
 </body>
 </html>

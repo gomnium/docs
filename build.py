@@ -1,6 +1,7 @@
 """Assemble the public project guides and render one GitHub Pages artifact."""
 import argparse
-from jinja2 import Environment
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+from html import unescape
 import json
 import os
 from pathlib import Path
@@ -10,10 +11,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
 from urllib.parse import urlsplit
 
-from roadmap import roadmap_config
+from roadmap import read_milestones
 
 ROOT = Path(__file__).resolve().parent
 PROJECTS = ("Gomnium", "Gomlin", "Skeleton", "Vue", "plugin-monitor")
@@ -67,17 +67,15 @@ def build_project(name, sources, stage, base_url):
     docs = stage / "docs"
     shutil.copytree(source / "docs", docs)
     shutil.copytree(ROOT / "sites" / slug, stage, dirs_exist_ok=True)
-    if name == "Skeleton":
-        shutil.copytree(source / "frontend/assets/desk", docs / "assets/images", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "shared/overrides", stage / "overrides", dirs_exist_ok=True)
     if name == "Gomnium":
         framework_references(sources, docs)
     sha = git(source, "rev-parse", "HEAD")
     run = int(os.environ.get("GITHUB_RUN_ID", "0"))
     config = stage / "zensical.toml"
     content = config.read_text().replace("[project]\n", f'[project]\nsite_url = {json.dumps(base_url + slug + "/")}\n', 1)
-    landing = tomllib.loads(content)["project"]["extra"]["landing"]
-    if path := landing.get("roadmap_file"):
-        content += roadmap_config(stage / path)
+    org_root = json.dumps(urlsplit(base_url).path or "/")
+    content = content.replace("[project.extra]", f'[project.extra]\norg_root = {org_root}\nproject_slug = "{slug}"', 1)
     version = "main." + sha[:8]
     content += f'\n[project.extra.build]\nversion = "{version}"\nsha = "{sha}"\nshort_sha = "{sha[:8]}"\n'
     config.write_text(content)
@@ -110,10 +108,25 @@ def main():
             site = build_project(project, sources, temp / project, base_url)
             shutil.copytree(site, output / project.lower())
         shutil.copytree(ROOT / "sites/portal", output / "portal")
-        homepage = (ROOT / "sites/index.html").read_text(encoding="utf-8")
-        template = Environment(autoescape=True).from_string(homepage)
-        commands = json.loads((ROOT / "terminal.json").read_text())
-        (output / "index.html").write_text(template.render(base_url=base_url, terminal=commands), encoding="utf-8")
+        templates = Environment(loader=FileSystemLoader([ROOT / "sites", ROOT / "shared/overrides"]),
+                                autoescape=select_autoescape(["html"]))
+        roadmap = read_milestones(ROOT / "roadmap.json")
+        for slug, template, title in [("", "index.html", "Gomnium · Projects and documentation"),
+                                      ("plugins", "index.html", "Plugins · Gomnium")]:
+            directory = output / slug
+            directory.mkdir(exist_ok=True)
+            html = templates.get_template(template).render(root=urlsplit(base_url).path, base_url=base_url,
+                active=slug, canonical=base_url + (slug + "/" if slug else ""), title=title,
+                milestones=roadmap, terminal=json.loads((ROOT / "terminal.json").read_text()))
+            (directory / "index.html").write_text(html, encoding="utf-8")
+        # Reuse the generated Zensical section indexes across the whole site.
+        search = [["Gomnium", "", "Projects and documentation", "Organization"],
+                  ["Plugins", "plugins/", "Monitor and extensions", "Organization"]]
+        for project, name in [("gomnium", "Framework"), ("gomlin", "Gomlin"), ("skeleton", "Skeleton")]:
+            for item in json.loads((output / project / "search.json").read_text())["items"]:
+                plain = unescape(re.sub(r"<[^>]*>", " ", item["text"]))
+                search.append([unescape(item["title"]), project + "/" + item["location"], plain, name])
+        (output / "portal/search.json").write_text(json.dumps(search, ensure_ascii=False))
         shutil.copyfile(output / "gomnium/404.html", output / "404.html")
         shutil.rmtree(ROOT / "site", ignore_errors=True)
         shutil.copytree(output, ROOT / "site")

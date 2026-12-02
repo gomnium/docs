@@ -1,0 +1,34 @@
+<section id="roadmap" class="site-section" aria-labelledby="roadmap-title">
+  <h2 id="roadmap-title">Roadmap</h2>
+  {% set dated = milestones | selectattr("date", "defined") | list %}
+  {% set undated = milestones | rejectattr("date", "defined") | list %}
+  {% if dated %}
+  <ol class="roadmap-route">
+    {% for item in dated[:3] %}<li>
+      <span class="roadmap-track" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+          <path class="route-wide" d="M0 50 C7 50 8 25 16 25 S40 80 55 80 S82 50 100 50"/>
+          <path class="route-tall" d="M50 0 C50 7 30 9 30 16 S78 40 78 56 S50 82 50 100"/>
+        </svg>
+      </span>
+      <div class="roadmap-note">
+        <time datetime="{{ item.date }}">{{ item.label }}</time>
+        <h3>{{ item.title }}</h3><p>{{ item.description }}</p>
+      </div>
+    </li>{% endfor %}
+  </ol>
+  {% endif %}
+  {% macro milestone_list(title, items) %}
+  <section class="roadmap-group">
+    <h3>{{ title }}</h3>
+    <ul class="roadmap-list">
+      {% for item in items %}<li>
+        <div>{% if item.date %}<time datetime="{{ item.date }}">{{ item.label }}</time>{% endif %}<h4>{{ item.title }}</h4></div>
+        <p>{{ item.description }}</p>
+      </li>{% endfor %}
+    </ul>
+  </section>
+  {% endmacro %}
+  {% if dated | length > 3 %}{{ milestone_list("Later milestones", dated[3:]) }}{% endif %}
+  {% for label, items in undated | groupby("label", default="Proposed") %}{{ milestone_list(label, items) }}{% endfor %}
+</section>

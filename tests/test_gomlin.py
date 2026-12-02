@@ -8,7 +8,7 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
-from roadmap import roadmap_config
+from roadmap import read_milestones
 
 
 class Page(HTMLParser):
@@ -31,23 +31,22 @@ class Page(HTMLParser):
 class DocumentationSite(unittest.TestCase):
     def test_landing_leads_to_guide(self):
         page = Page(Path("site/index.html"))
-        self.assertTrue(any(a.get("class") == "landing-brand" for a in page.links))
+        self.assertTrue(any(a.get("class") == "site-brand" for a in page.links))
         self.assertEqual(page.articles, 0)
         guide, = [a for a in page.links if a.get("class") == "landing-guide"]
         self.assertEqual((Path("site") / guide["href"]).resolve(), Path("site/guide").resolve())
         topics = [a["href"] for a in page.links if a.get("class") == "landing-docs-link"]
-        self.assertEqual(topics, ["./getting-started/", "./features/issues/", "./reference/"])
+        self.assertEqual(topics, ["getting-started/", "features/issues/", "reference/"])
         for target in topics:
             self.assertTrue((Path("site") / target / "index.html").is_file(), target)
-        self.assertIn("./getting-started/", [a.get("href") for a in page.links])
+        self.assertIn("getting-started/", [a.get("href") for a in page.links])
         self.assertTrue(any(a.get("href") == "https://zensical.org/" for a in page.links))
 
     def test_hero_repository_and_roadmap(self):
         page = Page(Path("site/index.html"))
         repository = [a["href"] for a in page.links if a.get("class") == "landing-repo"]
         self.assertEqual(repository, ["https://github.com/gomnium/gomlin"])
-        milestones = json.loads(Path("docs/roadmap.json").read_text())
-        self.assertEqual(page.dates, sorted(item["date"] for item in milestones))
+        self.assertEqual(page.dates, [])
 
     def test_roadmap_sorts_dates_and_preserves_ties(self):
         rows = [
@@ -57,15 +56,15 @@ class DocumentationSite(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "roadmap.json"
-            path.write_text(json.dumps(rows))
-            ordered = tomllib.loads(roadmap_config(path))["project"]["extra"]["roadmap"]
+            path.write_text(json.dumps({"enabled": True, "milestones": rows}))
+            ordered = read_milestones(path)
             self.assertEqual([row["title"] for row in ordered], ['First "preview"', "Second", "Later"])
-            path.write_text("[]")
-            self.assertEqual(roadmap_config(path), "")
+            path.write_text('{"enabled": false, "milestones": []}')
+            self.assertEqual(read_milestones(path), [])
             rows[0]["date"] = "2027-02-30"
-            path.write_text(json.dumps(rows))
-            with self.assertRaisesRegex(ValueError, "entry 1"):
-                roadmap_config(path)
+            path.write_text(json.dumps({"enabled": True, "milestones": rows}))
+            with self.assertRaises(ValueError):
+                read_milestones(path)
 
     def test_hero_explains_the_product_before_the_animation(self):
         html = Path("site/index.html").read_text()

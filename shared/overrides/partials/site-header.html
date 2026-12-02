@@ -1,0 +1,33 @@
+<header class="site-header md-header" data-md-component="header"{% if not guide and not error_page %} data-landing="{{ active or 'organization' }}"{% endif %}>
+  <div class="site-identity">
+    {% if guide %}<button class="site-icon site-guides" type="button" aria-label="Open guides" aria-expanded="false" title="Open guides">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>{% endif %}
+    <a class="site-brand" href="{{ root }}" aria-label="Gomnium home">{% include "partials/logo.html" %}Gomnium</a>
+  </div>
+  <nav class="site-projects" aria-label="Projects">
+    {% for slug, title in [('gomnium','Framework'), ('skeleton','Skeleton'), ('gomlin','Gomlin'), ('plugins','Plugins')] %}
+      <a href="{{ root }}{{ slug }}/"{% if active == slug %} aria-current="location"{% endif %}>{{ title }}</a>
+    {% endfor %}
+  </nav>
+  <div class="site-tools">
+    <button class="site-icon site-theme" type="button" aria-label="Switch theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g data-mode="system"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></g>
+        <g data-mode="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path data-mode="dark" d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/>
+      </svg>
+    </button>
+    <button class="site-icon site-search" type="button" aria-label="Search documentation" title="Search documentation" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg>
+    </button>
+    <a href="{{ root }}gomnium/contributing/development-setup/">Contribute</a>
+    <a href="https://github.com/gomnium">GitHub</a>
+  </div>
+</header>
+<dialog id="site-search" aria-label="Search documentation" data-root="{{ root }}">
+  <form method="dialog"><label for="site-query">Search documentation</label><button aria-label="Close search">✕</button></form>
+  <input id="site-query" type="search" placeholder="Search projects and guides" autocomplete="off">
+  <p role="status"></p><ul></ul>
+</dialog>
+<script defer src="{{ root }}portal/site.js"></script>

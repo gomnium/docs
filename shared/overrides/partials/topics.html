@@ -1,0 +1,9 @@
+<section id="{{ section_id | default('documentation') }}" class="site-section" aria-label="Documentation">
+  <h2>Documentation</h2>
+  <ul class="site-topics">
+    {% for topic in topics %}
+      <li><a class="landing-docs-link" href="{{ topic.url }}">{{ topic.title }} <span aria-hidden="true">→</span></a>
+        <p>{{ topic.description }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
