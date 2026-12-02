@@ -75,7 +75,7 @@
     }
     matches.sort((a, b) => b.score - a.score);
     status.textContent = matches.length > 12 ? "Showing the first 12 matches" :
-      matches.length ? "" : "No results";
+      matches.length ? "Matches: " + matches.length : "No results";
     for (const match of matches.slice(0, 12)) {
       const link = document.createElement("a");
       link.href = dialog.dataset.root + match.path;
@@ -105,8 +105,15 @@
   }
   header.querySelector(".site-search").addEventListener("click", openSearch);
   input.addEventListener("input", renderResults);
+  results.addEventListener("click", event => {
+    // A heading on the current page can be reached without unloading its dialog.
+    if (event.target.closest("a") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      dialog.close();
+    }
+  });
   document.addEventListener("keydown", event => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k"
+        && !document.querySelector("dialog:modal:not(#site-search)")) {
       event.preventDefault();
       openSearch();
     }
