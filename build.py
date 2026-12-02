@@ -114,7 +114,7 @@ def main():
                                 autoescape=select_autoescape(["html"]))
         roadmap = read_milestones(ROOT / "roadmap.json")
         for slug, template, title in [("", "index.html", "Gomnium · Projects and documentation"),
-                                      ("plugins", "plugins.html", "Plugins · Gomnium")]:
+                                      ("plugins", "index.html", "Plugins · Gomnium")]:
             directory = output / slug
             directory.mkdir(exist_ok=True)
             html = templates.get_template(template).render(root=urlsplit(base_url).path, base_url=base_url,

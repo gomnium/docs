@@ -5,20 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Page not found · {{ config.site_name | e }}</title>
-  <base href="{{ (config.site_url or '/') | e }}">
-  <script>
-    // Pages serves this file at the requested URL, which may be several levels deep.
-    // An alias on another hostname serves the same artifact from the domain root.
-    const siteBase = document.querySelector("base");
-    if (new URL(siteBase.href).hostname !== location.hostname) {
-      siteBase.href = "/";
-    }
-  </script>
+  <base href="{{ config.extra.org_root }}{{ config.extra.project_slug }}/">
   <link rel="icon" href="{{ config.theme.favicon | e }}">
-  <link rel="stylesheet" href="{{ config.extra.org_root }}portal/error.css">
 <link rel="stylesheet" href="{{ config.extra.org_root }}portal/site.css">
 </head>
-<body data-md-color-scheme="default">
+<body class="site-error" data-md-color-scheme="default">
   {% set root = config.extra.org_root %}
   {% set active = "" %}
   {% set error_page = true %}

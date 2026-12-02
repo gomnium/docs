@@ -1,0 +1,32 @@
+{% extends "main.html" %}
+{% block site_nav %}{% endblock %}
+{% block tabs %}{% endblock %}
+{% block container %}
+  {% set project = config.extra.project_slug %}
+  {% set artwork = config.extra.landing %}
+  {% set landing = page.meta.landing or artwork %}
+  {% set headline = landing.headline or [config.site_name] %}
+  {% set eyebrow = landing.eyebrow %}
+  {% set description = landing.intro or config.site_description %}
+  {% set messages = landing.messages %}
+  {% set guide_url = artwork.guide | url %}
+  {% set guide_label = artwork.guide_label or "Read the docs" %}
+  {% set secondary_url = config.repo_url %}
+  {% set secondary_label = "GitHub" %}
+  {% if project == "skeleton" %}
+    {% set headline = [landing.title_first, landing.title_second] %}
+    {% set detail = landing.detail ~ " " ~ landing.description %}
+    {% set footnote = "Go + Vue · Built with Gomnium" %}
+  {% else %}
+    {% set version = config.extra.build %}
+    {% if project == "gomnium" %}
+      {% set secondary_url = "modules/" | url %}
+      {% set secondary_label = "Read the docs" %}
+      {% set footnote = "Open source · MIT license" %}
+      {% set footnote_url = config.repo_url ~ "/blob/main/LICENSE" %}
+    {% endif %}
+  {% endif %}
+  {% include "partials/hero.html" %}
+  {% set topics = landing.topics %}
+  {% include "partials/topics.html" %}
+{% endblock %}

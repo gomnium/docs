@@ -8,7 +8,6 @@ edit_uri = "edit/main/docs/"
 docs_dir = "docs"
 site_dir = "site"
 use_directory_urls = true
-extra_css = ["assets/stylesheets/landing.css"]
 nav = [
   { "Home" = "index.md" },
   { "Getting started" = "getting-started.md" },
@@ -17,7 +16,7 @@ nav = [
 ]
 
 [project.theme]
-variant = "classic"
+variant = "modern"
 custom_dir = "overrides"
 language = "en"
 font = false

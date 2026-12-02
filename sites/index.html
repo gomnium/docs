@@ -7,29 +7,34 @@
   <meta name="description" content="Explore the Gomnium Go framework, Skeleton starter app, Gomlin agent workflows and plugins.">
   <link rel="canonical" href="{{ canonical }}">
   <link rel="icon" href="{{ root }}gomnium/assets/favicon.svg">
-  <link rel="stylesheet" href="{{ root }}portal/home.css">
   <link rel="stylesheet" href="{{ root }}portal/site.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gomnium">
+  <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="A modular Go framework, a starter app and agent workflows for building software.">
   <meta property="og:url" content="{{ canonical }}">
-  <meta property="og:image" content="{{ base_url }}portal/workbench.jpg">
+  <meta property="og:image" content="{{ base_url }}portal/{{ "cables-day.jpg" if active else "workbench.jpg" }}">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1536">
-  <meta property="og:image:height" content="1024">
+  <meta property="og:image:width" content="{{ 1254 if active else 1536 }}">
+  <meta property="og:image:height" content="{{ 627 if active else 1024 }}">
 </head>
 <body class="org-home" data-md-color-scheme="default">
   <a class="skip" href="#projects">Skip to projects</a>
   {% include "partials/site-header.html" %}
-  {% block main %}<main>
-    <section class="poster" aria-labelledby="title">
-      <div class="intro"><h1 id="title">Gomnium</h1>
-        <p>Build Go applications and guide coding agents from issue to review.</p>
-        <a class="explore" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
+  <main>
+    {% set project = active or "organization" %}
     {% set section_id = "projects" %}
-{% set topics = [
+    {% if active == "plugins" %}
+      {% set headline = ["Plugins"] %}
+      {% set description = "Extend your Gomnium application with plugins for the tools you use." %}
+      {% set guide_label = "Explore Monitor" %}
+      {% set guide_url = root ~ "gomnium/plugin-monitor/" %}
+      {% set topics = [{"title": "Monitor", "url": guide_url, "description": "Inspect database connections, cache activity, and scheduled jobs."}] %}
+    {% else %}
+      {% set headline = ["Gomnium"] %}
+      {% set description = "Build Go applications and guide coding agents from issue to review." %}
+      {% set guide_label = "Explore the projects" %}
+      {% set guide_url = "#projects" %}
+      {% set topics = [
   {
     "url": "gomnium/",
     "title": "Framework",
@@ -51,9 +56,11 @@
     "description": "Use Monitor to inspect database connections, cache activity, and jobs."
   }
 ] %}
-{% include "partials/topics.html" %}
-    {% if milestones %}{% include "partials/roadmap.html" %}{% endif %}
-  </main>{% endblock %}
+    {% endif %}
+    {% include "partials/hero.html" %}
+    {% include "partials/topics.html" %}
+    {% if not active and milestones %}{% include "partials/roadmap.html" %}{% endif %}
+  </main>
 
 </body>
 </html>

@@ -81,17 +81,3 @@ messages = [
   "Follow CI and review feedback.",
   "Decide when to merge.",
 ]
-
-[project.extra.landing.day]
-image = "assets/landing/horizon-night.jpg"
-text = "#fff3de"
-button = "#fff3de"
-button_text = "#09383d"
-shade = "#062d354f"
-
-[project.extra.landing.night]
-image = "assets/landing/horizon-night.jpg"
-text = "#f1f6f5"
-button = "#9ee4db"
-button_text = "#082f35"
-shade = "#001b2580"

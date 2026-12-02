@@ -1,27 +1,4 @@
-{% extends "landing.html" %}
-
-{% block landing_styles %}{% endblock %}
-{% block tabs %}{% endblock %}
-
-{% block content %}
-{% set landing = page.meta.landing %}
-{% set artwork = config.extra.landing %}
-<section class="skeleton-hero" aria-labelledby="skeleton-title">
-  <div class="skeleton-hero__copy">
-    <p class="skeleton-eyebrow">{{ landing.eyebrow }}</p>
-    <h1 id="skeleton-title">{{ landing.title_first }} <span>{{ landing.title_second }}</span></h1>
-    <p class="skeleton-lead">{{ landing.intro }}</p>
-    <p class="skeleton-detail">{{ landing.detail }}<br>{{ landing.description }}</p>
-    <div class="skeleton-actions">
-      <a class="skeleton-button skeleton-button--primary" href="{{ artwork.guide | url }}">Read the Docs</a>
-      <a class="skeleton-button skeleton-button--source" href="{{ config.repo_url }}">
-        <span class="skeleton-icon" aria-hidden="true">{% include ".icons/fontawesome/brands/github.svg" %}</span>
-        GitHub
-      </a>
-    </div>
-    <p class="skeleton-footnote"><span class="skeleton-icon" aria-hidden="true">{% include ".icons/material/code-tags.svg" %}</span> Go + Vue <span class="skeleton-separator">·</span> Built with Gomnium</p>
-  </div>
-  <figure class="skeleton-hero__art">
+<figure class="skeleton-hero__art">
     <div class="skeleton-artwork">
       <div class="desk-scene">
       <img class="skeleton-art--light" src="{{ artwork.art_light | url }}" width="1536" height="1024" fetchpriority="high" alt="{{ landing.art_alt }}">
@@ -44,7 +21,3 @@
     </div>
     <figcaption><span aria-hidden="true">◇</span> Architect’s desk · Your application starts here.</figcaption>
   </figure>
-</section>
-{% set topics = landing.topics %}
-{% include "partials/topics.html" %}
-{% endblock %}

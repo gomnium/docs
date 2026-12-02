@@ -1,0 +1,25 @@
+<section id="__skip" tabindex="-1" class="site-hero" data-project="{{ project }}" aria-labelledby="hero-title">
+  <div class="hero-layout">
+    <div class="hero-copy">
+      {% if eyebrow %}<p class="hero-eyebrow">{{ eyebrow }}</p>{% endif %}
+      <h1 id="hero-title">{% for line in headline %}<span>{{ line }}</span>{% endfor %}</h1>
+      <p class="landing-description">{{ description }}</p>
+      {% if detail %}<p class="hero-detail">{{ detail }}</p>{% endif %}
+      {% if messages %}<div class="landing-copy">
+        {% for message in messages %}<span class="landing-measure" aria-hidden="true">{{ message }}</span>{% endfor %}
+        <span class="landing-first">{{ messages | first }}</span>
+      </div>{% endif %}
+      <div class="hero-actions">
+        <a class="landing-guide" href="{{ guide_url }}">{{ guide_label }} <span aria-hidden="true">→</span></a>
+        {% if secondary_url %}<a class="landing-repo" href="{{ secondary_url }}">{{ secondary_label }}</a>{% endif %}
+      </div>
+      {% if footnote_url %}<a class="hero-footnote" href="{{ footnote_url }}">{{ footnote }}</a>
+      {% elif footnote %}<p class="hero-footnote">{{ footnote }}</p>{% endif %}
+    </div>
+    {% if project == "skeleton" %}{% include "partials/desk.html" %}{% endif %}
+  </div>
+  {% if version %}<details class="landing-version">
+    <summary>Latest version <strong>{{ version.version }}</strong> <code>{{ version.short_sha }}</code></summary>
+    <a href="{{ config.repo_url }}/commit/{{ version.sha }}">View commit ↗</a>
+  </details>{% endif %}
+</section>

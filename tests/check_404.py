@@ -31,7 +31,7 @@ def check(site, project):
     page = ErrorPage((site / "404.html").read_text(encoding="utf-8"))
     if len(page.bases) != 1:
         raise ValueError("Expected one base URL in 404.html")
-    if page.bases[0] != project["site_url"]:
+    if page.bases[0] != urlsplit(project["site_url"]).path:
         raise ValueError(f"Incorrect 404 base URL: {page.bases[0]}")
     request_url = "http://localhost/removed/old/page"
     base = urljoin(request_url, page.bases[0])
@@ -42,7 +42,7 @@ def check(site, project):
     if page.links != {"./", guide}:
         raise ValueError(f"Unexpected 404 navigation: {page.links}")
     root = project["extra"]["org_root"]
-    shared = {root + "portal/site.css", root + "portal/error.css"}
+    shared = {root + "portal/site.css"}
     if page.assets != {project["theme"]["favicon"]} | shared:
         raise ValueError(f"Unexpected 404 assets: {page.assets}")
     for href in page.links | (page.assets - shared):
