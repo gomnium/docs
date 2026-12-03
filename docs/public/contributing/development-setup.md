@@ -22,20 +22,34 @@ Use this guide to change Gomnium code, run tests, or develop a plugin. To try th
 
 ### macOS
 
-Use your normal macOS account. Install Apple's command-line tools for Clang and Make. If you use [Homebrew](https://brew.sh/), run:
+Check whether Apple’s command-line tools already supply Clang and Make. If the check fails, the second command opens the installer. Wait for it to finish before continuing.
 
 ```sh
-xcode-select --install
+xcode-select -p || xcode-select --install
 ```
 
-After the installer finishes:
+With [Homebrew](https://brew.sh/) available in your login shell, install the development tools. You can keep Apple Git if it supports SHA-256 repositories.
 
 ```sh
-brew install git bash go node@22 gh
-export PATH="$(brew --prefix)/bin:$(brew --prefix node@22)/bin:$PATH"
+brew install bash go node@22 gh
 ```
 
-Add the `export PATH` line to `~/.zprofile` for future terminals. Check `bash --version` in a new terminal; the system Bash on older macOS installations is too old for framework verification. Install the macOS versions of VS Code and Rancher Desktop. On Apple Silicon select the arm64 downloads.
+Add the following line once to `~/.zprofile` (zsh), after Homebrew’s shell setup. Putting the Node 22 directory first also selects the matching npm when another Homebrew Node version is installed.
+
+```sh
+export PATH="$(brew --prefix node@22)/bin:$(brew --prefix)/bin:$PATH"
+```
+
+Open a new Terminal window and check which binaries the build scripts will use. The framework needs Bash 4.4 or newer. macOS can still select `/bin/bash` 3.2 even on Apple Silicon. You can keep zsh as your login shell.
+
+```sh
+command -v bash node npm
+bash --version
+node --version
+npm --version
+```
+
+For container-backed tests, start Rancher Desktop, select **dockerd (moby)**, and check `docker info` and `docker compose version`. With Rancher Desktop’s manual PATH management, add `export PATH="$HOME/.rd/bin:$PATH"` to `~/.zprofile` and reopen Terminal. If you already have a working Docker-compatible engine and Compose, use those.
 
 ### Windows
 
@@ -105,7 +119,7 @@ git clone https://github.com/gomnium/Docs.git docs
 git clone https://github.com/gomnium/Skills.git skills
 ```
 
-Use your own Git author name and a verified GitHub email or your GitHub noreply address. To keep this identity scoped to these checkouts, run the following once and enter your own details:
+Check the identity Git will use with `git -C gomnium var GIT_AUTHOR_IDENT`. If the name and email are already right for public commits, continue to GitHub authentication. To use a different identity only for this workspace, enter your name and verified GitHub email or noreply address below:
 
 ```sh
 git config --file ~/.gitconfig-gomnium user.name "Your name or handle"
@@ -123,6 +137,8 @@ With GitHub CLI, use `gh auth login --hostname github.com --git-protocol https -
 | [Go · golang.go](https://marketplace.visualstudio.com/items?itemName=golang.Go) | Go navigation, tests, formatting and debugging. Use **Go: Install/Update Tools** for gopls and Delve. |
 | [Vue - Official · Vue.volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) | Vue single-file components and TypeScript support. |
 | [WSL · ms-vscode-remote.remote-wsl](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl) | Windows only. Open the checkout in a WSL window and install Go and Vue extensions into that window when prompted. |
+
+From a terminal with `code` on your PATH, install the recommended extensions with `code --install-extension golang.Go` and `code --install-extension Vue.volar`. On macOS, if the `code` command is missing, you can also invoke `"/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"` directly.
 
 Open the repository you are changing, or use **File → Add Folder to Workspace** for related repos. On macOS, use **Shell Command: Install 'code' command in PATH** from the Command Palette if you want to open folders from Terminal.
 
