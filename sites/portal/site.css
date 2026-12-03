@@ -206,6 +206,7 @@ header.site-header[data-landing]:not(.is-scrolled) {
   background:none; border:0; color:inherit; cursor:pointer;
 }
 .site-icon svg { width:21px; height:21px; }
+.site-theme svg { width:24px; height:24px; }
 #site-search {
   width:min(540px,92vw); max-height:72vh; margin:12vh auto auto; padding:20px;
   background:var(--md-default-bg-color); color:var(--md-default-fg-color);
