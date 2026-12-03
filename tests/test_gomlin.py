@@ -84,7 +84,6 @@ class DocumentationSite(unittest.TestCase):
         self.assertEqual([(" ".join(label), href) for label, href in page.download_links], [
             ("Windows x64", base + "gomlin-windows-amd64.zip"),
             ("macOS Apple silicon", base + "gomlin-darwin-arm64.tar.gz"),
-            ("macOS Intel", base + "gomlin-darwin-amd64.tar.gz"),
             ("Linux x64", base + "gomlin-linux-amd64.tar.gz"),
         ])
 

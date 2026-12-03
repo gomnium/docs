@@ -7,7 +7,6 @@
       {% for platform, architecture, asset in [
         ("Windows", "x64", "gomlin-windows-amd64.zip"),
         ("macOS", "Apple silicon", "gomlin-darwin-arm64.tar.gz"),
-        ("macOS", "Intel", "gomlin-darwin-amd64.tar.gz"),
         ("Linux", "x64", "gomlin-linux-amd64.tar.gz")
       ] %}
         <li><a href="{{ release ~ asset }}">{{ platform }} <small>{{ architecture }}</small></a></li>

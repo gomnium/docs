@@ -94,6 +94,7 @@ form.addEventListener("submit", event => {
   if (command === "clear") { clearScreen(); return; }
   if (command === "replay") { play(); return; }
   append("$ " + command + "\n");
+  if (command === "exit") { dialog.close(); return; }
   if (command === "help") {
     const names = Array.from(help.querySelectorAll(".terminal-command"), button => button.value);
     append(names.join("\n") + "\n");
