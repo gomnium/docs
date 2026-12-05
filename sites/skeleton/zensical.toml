@@ -7,6 +7,30 @@ use_directory_urls = true
 nav = [
   { "Home" = "index.md" },
   { "Getting started" = "getting-started.md" },
+  { "Handbook" = "handbook/index.md" },
+  { "Use Skeleton" = [
+    { "Run locally" = "handbook/quickstart.md" },
+    { "Workspace" = "handbook/workspace.md" },
+    { "Directory and Projects" = "handbook/directory.md" },
+  ] },
+  { "Administration" = [
+    { "Users and sessions" = "handbook/accounts.md" },
+    { "Roles and permissions" = "handbook/roles.md" },
+    { "Service accounts and API keys" = "handbook/service-accounts.md" },
+    { "Routes and navigation" = "handbook/navigation.md" },
+    { "Languages and translations" = "handbook/translations.md" },
+  ] },
+  { "Monitoring" = [
+    { "Dashboard and scheduler" = "handbook/monitoring.md" },
+    { "Uptime and incidents" = "handbook/uptime.md" },
+  ] },
+  { "Development" = [
+    { "Configuration" = "handbook/configuration.md" },
+    { "HTTP routes" = "handbook/http-routes.md" },
+    { "Grid HTTP API" = "handbook/grid-api.md" },
+    { "Add an application module" = "handbook/extending.md" },
+    { "Build, test and deploy" = "handbook/operations.md" },
+  ] },
   { "Architecture" = "architecture.md" },
   { "Contributing" = "development/documentation.md" },
 ]
@@ -33,7 +57,7 @@ headline = ["What’s your", "next app?"]
 emphasize_last_line = true
 intro = "A Go backend. A Vue interface. The essentials already connected."
 detail = "Authentication, data grids, roles, and settings. A working foundation for your next application."
-guide = "getting-started/"
+guide = "handbook/"
 footnote = "Go + Vue · Built with Gomnium"
 show_version = false
 topics = [
