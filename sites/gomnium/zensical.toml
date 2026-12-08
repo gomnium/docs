@@ -1,39 +1,127 @@
 [project]
 site_name = "Gomnium"
-site_description = "A modular Go framework with clear conventions and Markdown guidance, so AI agents can understand your project and build alongside you."
+site_description = "Gomnium is a full-stack framework with modular Go services and reusable Vue components. Its MCP server gives coding agents direct access to guides, API references, and examples."
 
 nav = [
   { "Home" = "index.md" },
   { "Getting started" = "getting-started.md" },
-  { "Module reference" = "modules.md" },
+  { "Module reference" = [
+    "modules.md",
+    { "Server" = "reference/server/index.md" },
+    { "Notifications" = "reference/notification/index.md" },
+    { "MCP tools" = "reference/mcptools/index.md" },
+    { "Registry" = "reference/registry/index.md" },
+    { "Config" = [
+      "reference/config/index.md",
+      { "Koanf" = "reference/config/koanf/index.md" },
+    ] },
+    { "Cache" = [
+      "reference/cache/index.md",
+      { "Memory" = "reference/cache/memory/index.md" },
+      { "Valkey" = "reference/cache/valkey/index.md" },
+    ] },
+    { "Scheduler" = [
+      "reference/scheduler/index.md",
+      { "gocron" = "reference/scheduler/gocron/index.md" },
+    ] },
+    { "Logger" = [
+      "reference/logger/index.md",
+      { "slog" = "reference/logger/slog/index.md" },
+    ] },
+    { "Router" = [
+      "reference/router/index.md",
+      { "Standard library" = "reference/router/stdlib/index.md" },
+      { "CORS" = "reference/router/middleware/cors/index.md" },
+    ] },
+    { "Controller" = "reference/controller/index.md" },
+    { "Auth" = [
+      "reference/auth/index.md",
+      { "Service accounts and API keys" = "reference/auth/apikey/index.md" },
+      { "Local credentials" = "reference/auth/local/index.md" },
+      { "GitHub" = "reference/auth/github/index.md" },
+      { "LDAP" = "reference/auth/ldap/index.md" },
+      { "OpenID Connect" = "reference/auth/oidc/index.md" },
+      { "Storage" = [
+        { "Relational identities" = "reference/auth/store/orm/index.md" },
+        { "PostgreSQL sessions" = "reference/auth/session/postgres/index.md" },
+      ] },
+      { "RBAC" = [
+        "reference/auth/rbac/index.md",
+        { "Middleware" = "reference/auth/middleware/rbac/index.md" },
+        { "ORM policy store" = "reference/auth/rbac/store/orm/index.md" },
+      ] },
+    ] },
+    { "Database" = [
+      "reference/database/index.md",
+      { "PostgreSQL" = "reference/database/postgres/index.md" },
+    ] },
+    { "ORM" = "reference/orm/index.md" },
+    { "Grid" = "reference/grid/index.md" },
+    { "Locale" = [
+      "reference/locale/index.md",
+      { "Filesystem" = "reference/locale/filesystem/index.md" },
+      { "Client" = "reference/locale/client/index.md" },
+      { "ORM catalog store" = "reference/locale/store/orm/index.md" },
+    ] },
+    { "Mailer" = [
+      "reference/mailer/index.md",
+      { "SMTP transport" = "reference/mailer/smtp/index.md" },
+      { "Queue" = [
+        "reference/mailer/queue/index.md",
+        { "ORM queue store" = "reference/mailer/queue/orm/index.md" },
+      ] },
+    ] },
+  ] },
   { "Vue" = "vue.md" },
   { "Monitor plugin" = "plugin-monitor.md" },
   { "Contributing" = "contributing/development-setup.md" },
+  { "Documentation MCP" = "docs-mcp.md" },
   { "Working with agents" = "agents.md" },
 ]
 
 [project.theme]
 font = false
-features = ["content.code.copy", "navigation.top", "search.highlight"]
+features = ["navigation.indexes","content.code.copy", "navigation.top", "search.highlight"]
+
 
 [project.extra.landing]
 eyebrow = "The AI-ready Go framework"
-headline = ["Skip the rewind.", "Enjoy the build."]
-guide = "getting-started/"
+headline = ["Built for devs.", "Ready for agents."]
+guide = "#modules"
+guide_label = "Explore modules"
+secondary_url = "getting-started/"
+secondary_label = "Read the docs"
 footnote = "Open source · MIT license"
 footnote_url = "https://github.com/gomnium/gomnium/blob/main/LICENSE"
 messages = [
-  "Read the module README.",
-  "Run the Go examples.",
+  "Keep your application code organized.",
+  "A consistent foundation for Go applications.",
+  "Your application starts here.",
+  "Read the docs. Yes, both of you.",
+  "defer overthinking()",
+  "Use only the modules you need.",
+  "Clear guidance, however you choose to work.",
   "Build with the providers you choose.",
 ]
-topics = [
-  { title = "Contributing", url = "contributing/development-setup/", description = "Set up your development environment on macOS, Windows or Linux." },
-  { title = "Gomlin", url = "../gomlin/", description = "Plan, implement and review issues with coding agents." },
-  { title = "Skeleton", url = "../skeleton/", description = "Run the reference application locally with Docker." },
-  { title = "Vue", url = "vue/", description = "Build interfaces with the Vue component library." },
-  { title = "Monitor plugin", url = "plugin-monitor/", description = "Inspect database connections, cache activity and scheduled jobs." },
-  { title = "Getting started", url = "getting-started/", description = "Run your first Go example with the in-memory cache." },
-  { title = "Module reference", url = "modules/", description = "Find the modules, provider options and lifecycle rules for your application." },
-  { title = "Working with agents", url = "agents/", description = "Give your agent the project conventions and a focused verification command." },
+modules = [
+  { title = "Auth", url = "reference/auth/", icon = "key-round", description = "Sign users in with local credentials, GitHub, LDAP or OpenID Connect." },
+  { title = "Cache", url = "reference/cache/", icon = "layers", description = "Store expiring values in memory or Valkey, grouped by namespace." },
+  { title = "Config", url = "reference/config/", icon = "sliders-horizontal", description = "Load application settings and validate them at startup." },
+  { title = "Controller", url = "reference/controller/", icon = "braces", description = "Decode requests and return typed responses from HTTP actions." },
+  { title = "Database", url = "reference/database/", icon = "database", description = "Manage SQL connection pools, transactions and migrations." },
+  { title = "Grid", url = "reference/grid/", icon = "table", description = "Filter, sort and paginate authorized datasets." },
+  { title = "Locale", url = "reference/locale/", icon = "languages", description = "Organize translations and serve language catalogs to clients." },
+  { title = "Logger", url = "reference/logger/", icon = "scroll-text", description = "Write structured logs and choose where they go." },
+  { title = "Mailer", url = "reference/mailer/", icon = "mail", description = "Send templated email with attachments or queue it for later." },
+  { title = "MCP tools", url = "reference/mcptools/", icon = "plug", description = "Expose authenticated application tools to MCP clients." },
+  { title = "Notifications", url = "reference/notification/", icon = "bell", description = "Let users follow topics and receive updates in their inbox or by email." },
+  { title = "ORM", url = "reference/orm/", icon = "boxes", description = "Define Go models and use generated Ent operations." },
+  { title = "RBAC", url = "reference/auth/rbac/", icon = "lock", description = "Assign permissions to roles and enforce them on routes." },
+  { title = "Registry", url = "reference/registry/", icon = "blocks", description = "Register provider factories and resolve them by name." },
+  { title = "Router", url = "reference/router/", icon = "route", description = "Group HTTP routes and attach middleware." },
+  { title = "Scheduler", url = "reference/scheduler/", icon = "clock", description = "Schedule recurring jobs and inspect their execution." },
+  { title = "Server", url = "reference/server/", icon = "server", description = "Assemble providers, host HTTP services and shut down gracefully." },
 ]
+
+[project.plugins.include-markdown]
+include_from_url = false
