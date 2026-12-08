@@ -6,3 +6,5 @@ hide:
   - toc
   - footer
 ---
+
+--8<-- "docs-mcp.md:clients"

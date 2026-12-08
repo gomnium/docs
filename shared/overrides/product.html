@@ -18,6 +18,10 @@
   {% set footnote_url = landing.footnote_url %}
   {% set version = config.extra.build if landing.show_version | default(true) else none %}
   {% include "partials/hero.html" %}
-  {% set topics = landing.topics %}
-  {% include "partials/topics.html" %}
+  {% if project == "gomnium" %}
+    {% include "partials/framework.html" %}
+  {% else %}
+    {% set topics = landing.topics %}
+    {% include "partials/topics.html" %}
+  {% endif %}
 {% endblock %}

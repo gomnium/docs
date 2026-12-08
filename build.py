@@ -15,6 +15,7 @@ import tomllib
 import tomli_w
 from urllib.parse import urlsplit
 
+from mcp_catalog import project_info, write_mcp_catalog
 from roadmap import read_milestones
 
 ROOT = Path(__file__).resolve().parent
@@ -43,10 +44,6 @@ MODULE_README = re.compile(
 )
 
 
-def git(repo, *args):
-    return subprocess.check_output(["git", "-C", repo, *args], text=True).strip()
-
-
 def import_readme(source, path, output, repo):
     """Keep links from imported README files relative to their original source."""
     def link(match):
@@ -69,6 +66,8 @@ def import_readme(source, path, output, repo):
 
 
 def checkout(sources, name):
+    if name == "plugin-monitor" and (sources / "plugin-administration").is_dir():
+        return sources / "plugin-administration"
     local = sources / name.lower()
     return local if local.is_dir() else sources / name
 
@@ -152,11 +151,11 @@ def write_project_config(config, slug, base_url, sha, version, source_dir):
     config.write_text(tomli_w.dumps(settings), encoding="utf-8")
 
 
-def build_project(name, sources, stage, base_url):
+def build_project(name, sources, stage, base_url, source_info):
     slug = name.lower()
     source = checkout(sources, name)
     docs = stage / "docs"
-    sha = git(source, "rev-parse", "HEAD")
+    sha = source_info["commit"]
     source_dir = stage_public_docs(name, source, docs, sha)
     shutil.copytree(ROOT / "shared/assets", docs / "assets", dirs_exist_ok=True)
     overlay = ROOT / "sites" / slug
@@ -166,8 +165,17 @@ def build_project(name, sources, stage, base_url):
     if name == "Gomnium":
         copy_public_tree(ROOT / "docs/public", docs)
         framework_references(sources, docs, source_dir)
+        if urlsplit(base_url).hostname in {"localhost", "127.0.0.1", "::1"}:
+            guide = docs / "docs-mcp.md"
+            guide.write_text(guide.read_text().replace("https://mcp.gomnium.dev/mcp", "http://127.0.0.1:8792/mcp"))
+            summary = source / "internal/reports/coverage/public-summary.json"
+            if summary.is_file() and summary.resolve() == source.resolve() / "internal/reports/coverage/public-summary.json":
+                fields = ("percentage", "testsPassed", "coveredStatements", "linesInCoveredBlocks", "filesExercised")
+                metrics = json.loads(summary.read_text())
+                public_metrics = {key: metrics[key] for key in fields}
+                (docs / "assets/local-coverage.json").write_text(json.dumps(public_metrics))
     run = int(os.environ.get("GITHUB_RUN_ID", "0"))
-    version = "main." + sha[:8]
+    version = source_info["revision"]
     write_project_config(stage / "zensical.toml", slug, base_url, sha, version, source_dir)
     subprocess.run([sys.executable, "-m", "zensical", "build", "--clean", "--strict"], cwd=stage, check=True)
     (stage / "site/version.json").write_text(json.dumps(dict(project=slug, tag=version, commit=sha, pipeline=run)))
@@ -203,10 +211,17 @@ def main():
             for project in (*PROJECT_SITES, *README_PROJECTS):
                 subprocess.run(["git", "clone", "--quiet", "--depth=1", "--single-branch",
                                 f"https://github.com/gomnium/{project}.git", sources / project], check=True)
+        metadata = {}
+        for name in (*PROJECT_SITES, *README_PROJECTS):
+            slug = "plugin-administration" if name == "plugin-monitor" else name.lower()
+            key = "framework" if name == "Gomnium" else slug
+            metadata[key] = project_info(checkout(sources, name), slug)
+        metadata["docs"] = project_info(ROOT, "docs")
         output = temp / "public"
         output.mkdir()
         for project in PROJECT_SITES:
-            site = build_project(project, sources, temp / project, base_url)
+            key = "framework" if project == "Gomnium" else project.lower()
+            site = build_project(project, sources, temp / project, base_url, metadata[key])
             shutil.copytree(site, output / project.lower())
         shutil.copytree(ROOT / "sites/portal", output / "portal")
         templates = Environment(loader=FileSystemLoader([ROOT / "sites", ROOT / "shared/overrides"]),
@@ -223,6 +238,7 @@ def main():
                 milestones=roadmap, terminal=terminal)
             (directory / "index.html").write_text(html, encoding="utf-8")
         write_search_index(output, PROJECT_SITES)
+        write_mcp_catalog(output, ROOT, [name.lower() for name in PROJECT_SITES], metadata)
         error_page = templates.get_template("404.html").render(
             root=root, page_base=root, site_name="Gomnium", favicon="gomnium/assets/favicon.svg",
             guide_url="./#projects", guide_label="Browse projects",
@@ -231,7 +247,13 @@ def main():
         configs = [temp / project / "zensical.toml" for project in PROJECT_SITES]
         subprocess.run([sys.executable, ROOT / "tests/check_404.py", output, root, *configs], check=True)
         shutil.rmtree(ROOT / "site", ignore_errors=True)
-        shutil.copytree(output, ROOT / "site")
+        # Make the single MCP snapshot visible only after its complete copy.
+        # The staging directory can be on a different filesystem from site/.
+        shutil.copytree(output, ROOT / "site", ignore=lambda folder, names: ["mcp.json"] if Path(folder) == output / "portal" else [])
+        destination = ROOT / "site/portal/mcp.json"
+        temporary = destination.with_suffix(".tmp")
+        shutil.copyfile(output / "portal/mcp.json", temporary)
+        temporary.replace(destination)
 
 
 if __name__ == "__main__":

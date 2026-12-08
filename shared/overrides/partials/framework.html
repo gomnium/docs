@@ -1,0 +1,44 @@
+<div class="framework-install-band">
+  <span class="cassette-stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+  {% include "partials/rail-robot.html" %}
+  <section id="mcp" class="site-section framework-mcp" aria-labelledby="mcp-title">
+    <div class="mcp-intro">
+      <h2 id="mcp-title">Connect your agent to Gomnium</h2>
+      <p>Give your agent the framework guides and API references. Once connected, ask it to show you how to set a cache entry’s TTL in Go.</p>
+    </div>
+    <div class="mcp-installer">
+      <h3 id="install-mcp"><span aria-hidden="true">{% include ".icons/lucide/terminal.svg" %}</span>Install MCP</h3>
+      <div class="md-typeset" data-md-component="content">{{ page.content }}</div>
+    </div>
+  </section>
+</div>
+<section id="modules" tabindex="-1" class="site-section framework-modules" aria-labelledby="modules-title">
+  <div class="modules-heading">
+    <h2 id="modules-title">Modules</h2>
+    <p>Explore each module’s Go API, providers, and examples.</p>
+  </div>
+  <ul class="site-topics">
+    {% for module in landing.modules %}
+      <li><a class="landing-docs-link" href="{{ module.url }}">
+        <span class="module-icon" aria-hidden="true">{% include ".icons/lucide/" ~ module.icon ~ ".svg" %}</span>{{ module.title }} <span class="module-arrow" aria-hidden="true">→</span></a>
+        <p>{{ module.description }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+<section id="coverage" class="framework-coverage" aria-labelledby="coverage-title">
+  <span class="cassette-stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+  {% include "partials/coverage-track.html" %}
+  <div class="coverage-content">
+    <h2 id="coverage-title">Framework coverage</h2>
+    <ul class="coverage-counts" hidden>
+      <li><strong data-count="testsPassed"></strong> unit tests passed</li>
+      <li><strong data-count="coveredStatements"></strong> statements reached</li>
+      <li><strong data-count="linesInCoveredBlocks"></strong> lines in covered blocks</li>
+      <li><strong data-count="filesExercised"></strong> Go files exercised</li>
+    </ul>
+    <p class="coverage-note">Every function starts with a test. An application deserves that care from the first line.</p>
+  </div>
+  <div class="coverage-watermark"></div>
+</section>
+<script src="{{ config.extra.org_root }}portal/framework.js" defer></script>
+<script src="{{ config.extra.org_root }}portal/rail-robot.js" defer></script>

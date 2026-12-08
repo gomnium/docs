@@ -50,3 +50,12 @@ The organization homepage lists project documentation followed by the milestones
 | Organization milestones | `roadmap.json` |
 
 Select the illustrated computer on the organization homepage to open the terminal. Edit `terminal.json` to change the demo commands and sample responses. Both playback and typed commands use those entries. The demo runs in the browser and supports `help`, `clear`, and `replay`.
+
+### Local editing preview
+
+Run **Docs: Run local preview** in the Gomnium VS Code workspace or run
+`bash preview.sh` from this repository. Open `http://localhost:8000/`.
+The task installs the documented build dependencies in `.venv` if needed.
+It builds from sibling checkouts and rebuilds when documentation sources change.
+Refresh the browser after the rebuild. The publisher imports project guides
+from their owning repositories.
