@@ -4,6 +4,7 @@
 
 The guides and module READMEs live with their projects. This repository owns the Zensical configuration, templates, landing-page artwork, build, and GitHub Pages deployment.
 
+
 ## What belongs on the site
 
 | Source in the owning repository | Purpose |
